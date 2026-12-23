@@ -1,0 +1,4 @@
+﻿depth_group,count,mean_magnitude,median_magnitude
+Shallow <=70,3058777,1.6782800678045575,1.4
+Intermediate 70-300,258144,2.7115089252507127,2.3
+Deep >300,27829,4.342870746343742,4.3

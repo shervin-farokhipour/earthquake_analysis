@@ -1,0 +1,15 @@
+.venv/
+.idea/
+.vscode/
+venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/earthquakes.sqlite*
+reports/interactive/*.html
+*.zip
+.env

@@ -1,0 +1,22 @@
+﻿item,requirement,evidence,status
+1,عنوان و ساختار,notebooks/earthquake_analysis.ipynb,انجام شد؛ نام دانشجو برای تکمیل شخصی خالی است
+2,کتابخانه‌ها و seed,notebooks/earthquake_analysis.ipynb,انجام شد
+3,بارگذاری و نسخه خام,data/raw/earthquakes.csv.gz,انجام شد
+4,شناخت داده,reports/tables/data_dictionary.csv,انجام شد؛ info/describe/مفقود/تکرار/یکتایی
+5,پاک‌سازی,reports/tables/cleaning_log.csv,انجام شد؛ دلیل و تعداد هر تغییر
+6,مقیاس‌بندی مشروط,reports/tables/scaling_example.csv,StandardScaler و MinMaxScaler؛ مقادیر اصلی حفظ شدند
+7,مقادیر مفقود,reports/tables/final_information.csv,بررسی شد؛ مقدار فیزیکی ساختگی تولید نشد
+8,یکسان‌سازی,reports/tables/country_mapping.csv,نام/واحد/دسته/تاریخ بررسی شد؛ encoding مدل لازم نیست
+9,سؤال‌ها و کلیدها,notebooks/earthquake_analysis.ipynb; sql/examples.sql,جدول ۱۲ سؤال، ستون، روش و نمودار؛ PK/FK و JOIN؛ رابطه چندبه‌چند نداریم
+10,ویژگی‌ها,notebooks/earthquake_analysis.ipynb,سال/ماه/ساعت/گروه عمق و بزرگی؛ PCA لازم نیست
+11,نمودارهای اکتشافی,reports/figures,۳۱ فایل شکل؛ ۳ فایل تعاملی
+12,پاسخ با نمودار و چولگی,reports/tables/question_answers.csv,انجام شد؛ Q-Q، skew، تبدیل و مقایسه میانگین/میانه
+13,جمع‌بندی,reports/report.html,پاسخ عددی، شاهد و محدودیت
+14,جدول نهایی,reports/tables/final_information.csv,CSV شامل آمار و تغییرها
+15,توضیح و اجرای مجدد,notebooks/earthquake_analysis.ipynb,Markdown قبل از کد؛ نتیجه اجرای کامل در validation
+16,Streamlit,app.py,فیلتر، cache، ورودی معتبر، نمودار تعاملی
+17,مرتب‌سازی و اجرای تکرارپذیر,README.md,requirements، مسیر نسبی، داده، آزمون و پوشه‌بندی
+extra,Basemap و مکان‌ها,reports/figures/17_world_map.png,دو نقشه Basemap؛ شمارش مکان نزدیک با تعریف مشخص
+extra,Google Colab,notebooks/colab_start.ipynb,راهنمای اجرا؛ اجرای ابری واقعی بررسی نشده
+extra,FastAPI,api.py,API خواندنی و مستندات Swagger
+extra,آزمون‌های آماری استاد,reports/tables/test_coverage.csv,همه موارد مرتبط؛ موارد نامناسب با دلیل

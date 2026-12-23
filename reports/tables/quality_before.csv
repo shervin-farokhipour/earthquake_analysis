@@ -1,0 +1,13 @@
+﻿column,dtype,missing,missing_percent,unique
+time,int64,0,0.0,3428775
+place,str,0,0.0,531130
+status,category,0,0.0,6
+tsunami,int64,0,0.0,2
+significance,int64,0,0.0,1170
+data_type,category,0,0.0,25
+magnitudo,float64,0,0.0,933
+state,category,0,0.0,858
+longitude,float64,0,0.0,733599
+latitude,float64,0,0.0,518295
+depth,float64,0,0.0,78386
+date,str,0,0.0,3428775

@@ -1,0 +1,183 @@
+{
+  "all_passed": true,
+  "python": "3.11.4",
+  "notebook_code_cells": 24,
+  "notebook_fresh_execution": true,
+  "python_script_execution": true,
+  "unit_tests_passed": 13,
+  "output_checks_passed": 41,
+  "statistical_rows_recalculated": 16,
+  "streamlit_cases": [
+    {
+      "case": "summary",
+      "exceptions": []
+    },
+    {
+      "case": "all events",
+      "exceptions": []
+    },
+    {
+      "case": "Japan filter",
+      "exceptions": []
+    },
+    {
+      "case": "empty magnitude filter",
+      "exceptions": []
+    },
+    {
+      "case": "statistical tests",
+      "exceptions": []
+    },
+    {
+      "case": "quality",
+      "exceptions": []
+    },
+    {
+      "case": "figures",
+      "exceptions": []
+    }
+  ],
+  "browser_checks": [
+    {
+      "page": "app summary",
+      "width": 1440,
+      "overflow": false,
+      "exceptions": 0
+    },
+    {
+      "page": "app filtered map",
+      "width": 1440,
+      "exceptions": 0,
+      "external_network_blocked": true,
+      "chart_types": [
+        "scattergl",
+        "scatter"
+      ],
+      "blocked_requests": []
+    },
+    {
+      "page": "report",
+      "width": 1440,
+      "overflow": false,
+      "questions": 12
+    },
+    {
+      "page": "app summary",
+      "width": 390,
+      "overflow": false,
+      "exceptions": 0
+    },
+    {
+      "page": "app filtered map",
+      "width": 390,
+      "exceptions": 0,
+      "external_network_blocked": true,
+      "chart_types": [
+        "scattergl",
+        "scatter"
+      ],
+      "blocked_requests": []
+    },
+    {
+      "page": "report",
+      "width": 390,
+      "overflow": false,
+      "questions": 12
+    }
+  ],
+  "offline_charts": [
+    {
+      "file": "yearly.html",
+      "offline": true,
+      "errors": [],
+      "failedRequests": [],
+      "line_paths": 4,
+      "map_points": 0,
+      "canvases": 0,
+      "plotly_loaded": true
+    },
+    {
+      "file": "world_map.html",
+      "offline": true,
+      "errors": [],
+      "failedRequests": [],
+      "line_paths": 148,
+      "map_points": 0,
+      "canvases": 3,
+      "plotly_loaded": true
+    },
+    {
+      "file": "depth_3d.html",
+      "offline": true,
+      "errors": [],
+      "failedRequests": [],
+      "line_paths": 0,
+      "map_points": 0,
+      "canvases": 1,
+      "plotly_loaded": true
+    }
+  ],
+  "live_api_summary": {
+    "clean_rows": 3344750,
+    "sql_event_rows": 198484,
+    "event_details_scope": "magnitude >= 4.5, all available years",
+    "summary_scope": "all cleaned earthquake records"
+  },
+  "project_dependency_packages_checked": 91,
+  "raw_file_unchanged": true,
+  "no_personal_paths_in_code_or_notebook": true,
+  "warnings": [
+    "A dependency emits a Starlette/httpx deprecation warning; all API tests pass."
+  ],
+  "limitations": [
+    "Direct Kaggle file equality not verified.",
+    "Colab cloud execution not performed.",
+    "Fresh installation into a completely empty environment not tested.",
+    "Local validation reused some existing system packages."
+  ],
+  "last_review_date": "2026-12-23",
+  "latest_notebook_execution": {
+    "completed": true,
+    "seconds": 124.2,
+    "code_cells": 24,
+    "errors": []
+  },
+  "readme_validation": {
+    "all_local_links_exist": true,
+    "analytical_figures": 31,
+    "interactive_previews": 3,
+    "code_blocks": 24,
+    "notebook_markdown_cells_included": 26,
+    "bytes": 113035
+  },
+  "readme_render_checks": [
+    {
+      "width": 1440,
+      "images": 34,
+      "broken": [],
+      "details": 24,
+      "codeBlocks": 24,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "images": 34,
+      "broken": [],
+      "details": 24,
+      "codeBlocks": 24,
+      "overflow": false
+    }
+  ],
+  "study_notebooks": [
+    {
+      "notebook": "database_queries.ipynb",
+      "code_cells": 7,
+      "errors": 0
+    },
+    {
+      "notebook": "statistical_tests.ipynb",
+      "code_cells": 12,
+      "errors": 0
+    }
+  ]
+}

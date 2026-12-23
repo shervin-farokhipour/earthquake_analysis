@@ -1,0 +1,52 @@
+{
+  "kaggle_url": "https://www.kaggle.com/datasets/alessandrolobello/the-ultimate-earthquake-dataset-from-1990-2023",
+  "mirror_repo": "https://github.com/mrchzrbd/Earthquake-Prediction",
+  "mirror_commit": "59c2ec047480e01fb45dfa8a3a76b43576d8e6c1",
+  "note": "Public mirror identifies these as original dataset split into six parts; byte-for-byte equality to Kaggle ZIP not verified.",
+  "files": [
+    {
+      "file": "Eartquakes-1990-2023-1.csv",
+      "url": "https://raw.githubusercontent.com/mrchzrbd/Earthquake-Prediction/59c2ec047480e01fb45dfa8a3a76b43576d8e6c1/Dataset/Eartquakes-1990-2023-1.csv",
+      "bytes": 96004144,
+      "sha256": "a7f9eb4f8c586008ccb82e65971a6c76d813a7b9bc40ffd03ae7c044ec25f52b"
+    },
+    {
+      "file": "Eartquakes-1990-2023-2.csv",
+      "url": "https://raw.githubusercontent.com/mrchzrbd/Earthquake-Prediction/59c2ec047480e01fb45dfa8a3a76b43576d8e6c1/Dataset/Eartquakes-1990-2023-2.csv",
+      "bytes": 95004730,
+      "sha256": "48b78d7f598551529bb1714123053bde317468672d9bf5a7b5b1288d0e74ecad"
+    },
+    {
+      "file": "Eartquakes-1990-2023-3.csv",
+      "url": "https://raw.githubusercontent.com/mrchzrbd/Earthquake-Prediction/59c2ec047480e01fb45dfa8a3a76b43576d8e6c1/Dataset/Eartquakes-1990-2023-3.csv",
+      "bytes": 94750865,
+      "sha256": "d1061cde46e173c8a9686cfdc15da927c3bb9c9a0b65109cea757c045dd62d9d"
+    },
+    {
+      "file": "Eartquakes-1990-2023-4.csv",
+      "url": "https://raw.githubusercontent.com/mrchzrbd/Earthquake-Prediction/59c2ec047480e01fb45dfa8a3a76b43576d8e6c1/Dataset/Eartquakes-1990-2023-4.csv",
+      "bytes": 95428420,
+      "sha256": "2488aa6cc8d8febe6b2fdbd0ef35a77169c8e0a4d882b586c98f0046f06242c1"
+    },
+    {
+      "file": "Eartquakes-1990-2023-5.csv",
+      "url": "https://raw.githubusercontent.com/mrchzrbd/Earthquake-Prediction/59c2ec047480e01fb45dfa8a3a76b43576d8e6c1/Dataset/Eartquakes-1990-2023-5.csv",
+      "bytes": 94641496,
+      "sha256": "028abb3d1ca481501b149d61eb801a5baeac60e5eb6112b8d22aa6dfc27854a2"
+    },
+    {
+      "file": "Eartquakes-1990-2023-6.csv",
+      "url": "https://raw.githubusercontent.com/mrchzrbd/Earthquake-Prediction/59c2ec047480e01fb45dfa8a3a76b43576d8e6c1/Dataset/Eartquakes-1990-2023-6.csv",
+      "bytes": 95031030,
+      "sha256": "a9bce4a49d4ff39eb2fda5f694e2b33f76ddbdf2cdccee7803609da6b5b74b9c"
+    }
+  ],
+  "packaged_raw": {
+    "file": "raw/earthquakes.csv.gz",
+    "rows": 3445751,
+    "bytes": 130587114,
+    "sha256": "29092306011acc115b41e57b59fe196723443a6e960739e51f726e6143679f2f",
+    "note": "SHA-256 of packaged compressed file. Re-downloaded gzip metadata may differ while source-part checksums still match."
+  },
+  "source_license": "CC0: Public Domain, as listed on the original Kaggle page"
+}

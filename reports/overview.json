@@ -1,0 +1,22 @@
+{
+  "raw_rows": 3445751,
+  "raw_columns": 12,
+  "clean_rows": 3344750,
+  "clean_columns": 24,
+  "date_min": "1990-01-01 00:22:33.990000+00:00",
+  "date_max": "2023-07-29 11:08:57.884000+00:00",
+  "mean_magnitude": 1.7801934317838226,
+  "median_magnitude": 1.46,
+  "max_magnitude": 9.1,
+  "unresolved_country_percent": 2.2752971074071304,
+  "comparison_years": [
+    1991,
+    2022
+  ],
+  "comparison_min_magnitude": 4.5,
+  "comparison_rows": 190519,
+  "plots_sample_seed": 42,
+  "date_time_conflicts": 0,
+  "sql_rows": 198484,
+  "sql_events_min_magnitude": 4.5
+}

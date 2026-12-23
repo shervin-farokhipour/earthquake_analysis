@@ -1,0 +1,3 @@
+﻿scope,rows,mean_magnitude,median_magnitude
+"main: -9.99 removed, other negatives retained",3344750,1.7801934317838226,1.46
+sensitivity only: also omit magnitude < -3,3344720,1.7802889273119844,1.46

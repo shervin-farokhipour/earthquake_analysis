@@ -1,0 +1,14 @@
+﻿method,status,reason
+t one sample,اجرا شد,میانگین سالانه در برابر مرجع مشخص
+Independent t / Welch,اجرا شد,Welch نتیجه اصلی؛ Student مقایسه مشروط
+Paired t,اجرا شد,سال مشترک، کلید جفت‌سازی واقعی
+Z mean,کاربرد ندارد,انحراف معیار جامعه معلوم نیست
+Chi-square independence and goodness of fit,اجرا شد,جدول کشور/بزرگی و نرخ ماهانه
+ANOVA,مقایسه مشروط,فرض واریانس برابر و نرمالیت باید لحاظ شود
+Mann-Whitney U,اجرا شد,دو نمونه مستقل
+Wilcoxon,اجرا شد,اختلاف‌های زوجی با فرض تقارن
+KS two sample,اجرا شد با محدودیت,گردشدگی مقادیر؛ p تقریبی
+KS one sample,کاربرد ندارد,توزیع مرجع ازقبل‌مشخص نیست
+A/B experiment,کاربرد ندارد,داده مشاهده‌ای و بدون مداخله تصادفی
+Shapiro / Levene / Q-Q,اجرا شد,بررسی فرض‌ها
+Multiple comparisons,اجرا شد,اصلاح ساده Bonferroni برای خانواده آزمون‌های اصلی

@@ -1,0 +1,25 @@
+﻿variable,dtype,missing_after,unique,original_column,missing_before,mean,median,std,min,max,iqr,skewness,treatment
+time,int64,0,3344647,time,0.0,,,,,,,,نوع و اعتبار بررسی شد؛ تصمیم‌ها در cleaning_log
+place,string,0,520845,place,0.0,,,,,,,,نوع و اعتبار بررسی شد؛ تصمیم‌ها در cleaning_log
+status,category,0,3,status,0.0,,,,,,,,نوع و اعتبار بررسی شد؛ تصمیم‌ها در cleaning_log
+tsunami,int64,0,2,tsunami,0.0,,,,,,,,نوع و اعتبار بررسی شد؛ تصمیم‌ها در cleaning_log
+significance,int64,0,1170,significance,0.0,74.71751849914044,33.0,102.62050674016973,0.0,2910.0,69.0,2.2385537078402478,نوع و اعتبار بررسی شد؛ تصمیم‌ها در cleaning_log
+data_type,category,0,1,data_type,0.0,,,,,,,,نوع و اعتبار بررسی شد؛ تصمیم‌ها در cleaning_log
+magnitude,float64,0,929,magnitudo,0.0,1.7801934317838226,1.46,1.2933920770434317,-9.0,9.1,1.4,0.9824704865866164,نوع و اعتبار بررسی شد؛ تصمیم‌ها در cleaning_log
+region,str,0,763,state,0.0,,,,,,,,نوع و اعتبار بررسی شد؛ تصمیم‌ها در cleaning_log
+longitude,float64,0,724857,longitude,0.0,-100.70094480204624,-118.9471667,77.8271348361917,-179.9997,180.0,30.824174999999997,2.29200253900582,نوع و اعتبار بررسی شد؛ تصمیم‌ها در cleaning_log
+latitude,float64,0,512685,latitude,0.0,37.28077558358229,37.85925,20.552592706138455,-84.422,87.386,13.685500000000005,-1.6090710670845605,نوع و اعتبار بررسی شد؛ تصمیم‌ها در cleaning_log
+depth,float64,0,78280,depth,0.0,23.42337614591653,7.997,55.410654480502735,-10.0,735.8,13.291000000000002,6.610645436724888,نوع و اعتبار بررسی شد؛ تصمیم‌ها در cleaning_log
+date,"datetime64[us, UTC]",0,3344647,date,0.0,,,,,,,,نوع و اعتبار بررسی شد؛ تصمیم‌ها در cleaning_log
+event_id,int64,0,3344750,event_id,,,,,,,,,ستون مشتق‌شده؛ تعریف در نوت‌بوک
+year,int16,0,34,year,,,,,,,,,ستون مشتق‌شده؛ تعریف در نوت‌بوک
+month,int8,0,12,month,,,,,,,,,ستون مشتق‌شده؛ تعریف در نوت‌بوک
+hour,int8,0,24,hour,,,,,,,,,ستون مشتق‌شده؛ تعریف در نوت‌بوک
+strong,int8,0,2,strong,,,,,,,,,ستون مشتق‌شده؛ تعریف در نوت‌بوک
+depth_group,category,0,3,depth_group,,,,,,,,,ستون مشتق‌شده؛ تعریف در نوت‌بوک
+magnitude_group,category,0,7,magnitude_group,,,,,,,,,ستون مشتق‌شده؛ تعریف در نوت‌بوک
+country,category,0,204,country,,,,,,,,,ستون مشتق‌شده؛ تعریف در نوت‌بوک
+mapping_method,category,0,8,mapping_method,,,,,,,,,ستون مشتق‌شده؛ تعریف در نوت‌بوک
+nearby_place,object,0,28362,nearby_place,,,,,,,,,ستون مشتق‌شده؛ تعریف در نوت‌بوک
+city_candidate,boolean,0,2,city_candidate,,,,,,,,,ستون مشتق‌شده؛ تعریف در نوت‌بوک
+location_id,int64,0,763,location_id,,,,,,,,,ستون مشتق‌شده؛ تعریف در نوت‌بوک

@@ -1,0 +1,181 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><title>گزارش تحلیل زلزله‌ها</title>
+    <style>
+    body{font-family:Tahoma,Arial,sans-serif;background:#f4f6f7;color:#17212b;line-height:1.9;margin:0}
+    main{max-width:1060px;margin:auto;padding:30px 20px}h1{font-size:30px}h2{font-size:23px}
+    header,section{background:white;padding:28px;margin-bottom:24px;border-radius:8px}
+    img{max-width:100%;height:auto}.source,figcaption{color:#475569;font-size:13px}
+    a{color:#0f766e}nav a{margin-left:14px;display:inline-block}bdi{white-space:nowrap}
+    .table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:13px;width:100%}
+    td,th{border:1px solid #d5dde3;padding:8px;overflow-wrap:anywhere}
+    @media(max-width:600px){main{padding:12px}header,section{padding:16px}h1{font-size:25px}}
+    @media print{body{background:white}section{break-inside:avoid}}
+    </style></head><body><main><header><p>پروژه پایان‌ترم تحلیل داده</p>
+    <h1>زلزله‌ها کجا و با چه بزرگی ثبت شدن؟</h1>
+    <p>اینجا جواب ۱۲ سؤال اصلی رو با عدد و نمودار آوردم. هر جواب به جدول خودش وصل شده تا بشه دوباره بررسیش کرد.</p>
+    <p>فایل خام: 3,445,751 سطر و 12 ستون — داده پاک‌شده:
+    3,344,750 ردیف و 24 ستون، با ستون‌های ساخته‌شده.</p>
+    <p>بازه: <bdi dir="ltr" title="1990-01-01 00:22:33.990000+00:00">1990-01-01</bdi> تا <bdi dir="ltr" title="2023-07-29 11:08:57.884000+00:00">2023-07-29</bdi>، UTC.</p>
+    <p>کشور از برچسب مکانی استخراج شده. تعداد ثبت‌شده، خطر واقعی کشور یا تعداد قطعی همه زلزله‌های جهان نیست.</p>
+    <nav><a href="#Q01">Q01</a><a href="#Q02">Q02</a><a href="#Q03">Q03</a><a href="#Q04">Q04</a><a href="#Q05">Q05</a><a href="#Q06">Q06</a><a href="#Q07">Q07</a><a href="#Q08">Q08</a><a href="#Q09">Q09</a><a href="#Q10">Q10</a><a href="#Q11">Q11</a><a href="#Q12">Q12</a><a href="#tests">آزمون‌ها</a><a href="#gallery">نمودارهای تکمیلی</a></nav></header>
+    <section id="Q01"><h2>Q01 — چند رخداد و چه بازه‌ای داریم؟</h2>
+        <p>فایل خام 3,445,751 سطر داشت. بعد از مراحل ثبت‌شده 3,344,750 زلزله باقی موند؛ از <bdi dir="ltr" title="1990-01-01 00:22:33.990000+00:00">1990-01-01</bdi> تا <bdi dir="ltr" title="2023-07-29 11:08:57.884000+00:00">2023-07-29</bdi>. سال‌های مرزی در مقایسه اصلی حذف شدند.</p><img src="figures/07_yearly_trends.png" alt="چند رخداد و چه بازه‌ای داریم؟">
+        <p class="source">جدول شاهد: <a href="tables/yearly.csv">yearly.csv</a></p></section><section id="Q02"><h2>Q02 — بزرگی زلزله‌ها چقدر بوده؟</h2>
+        <p>میانگین بزرگی 1.780 و میانه 1.460 بود. این بزرگی ثبت‌شده است، نه شدت خسارت.</p><img src="figures/04_magnitude_histogram.png" alt="بزرگی زلزله‌ها چقدر بوده؟">
+        <p class="source">جدول شاهد: <a href="tables/descriptive_statistics.csv">descriptive_statistics.csv</a></p></section><section id="Q03"><h2>Q03 — بزرگ‌ترین رخداد کجا و چه زمانی بود؟</h2>
+        <p>بالاترین بزرگی فایل 9.10 است؛ 2004 Sumatra - Andaman Islands Earthquake در <bdi dir="ltr" title="2004-12-26 00:58:53.450000+00:00">2004-12-26</bdi>. رخدادهای هم‌اندازه هم در جدول بررسی می‌شن.</p><img src="figures/18_large_earthquake_map.png" alt="بزرگ‌ترین رخداد کجا و چه زمانی بود؟">
+        <p class="source">جدول شاهد: <a href="tables/largest_events.csv">largest_events.csv</a></p></section><section id="Q04"><h2>Q04 — کدوم کشور بیشترین ثبت رو داشت؟</h2>
+        <p>بین برچسب‌های شناسایی‌شده، United States با 2,699,187 رخداد اول بود. 2.28% رخدادها کشور مشخص ندارند. جدول آستانه مشترک ۴٫۵ هم جدا آماده شده.</p><img src="figures/05_country_counts.png" alt="کدوم کشور بیشترین ثبت رو داشت؟">
+        <p class="source">جدول شاهد: <a href="tables/countries.csv">countries.csv</a></p></section><section id="Q05"><h2>Q05 — کدوم مکان نام‌برده‌شده بیشترین رخداد رو داشت؟</h2>
+        <p>Cobb در California با 231,215 رخداد مرتبط اول بود. این عدد رخداد در مرز شهر نیست.</p><img src="figures/06_nearby_places.png" alt="کدوم مکان نام‌برده‌شده بیشترین رخداد رو داشت؟">
+        <p class="source">جدول شاهد: <a href="tables/nearby_places.csv">nearby_places.csv</a></p></section><section id="Q06"><h2>Q06 — تعداد ثبت‌ها در سال‌ها چطور تغییر کرده؟</h2>
+        <p>بیشترین تعداد در جدول همه بزرگی‌ها مربوط به 2020 با 171,490 رخداد است. تغییر تعداد، بدون بررسی پوشش ثبت، رشد واقعی زلزله را ثابت نمی‌کنه.</p><img src="figures/07_yearly_trends.png" alt="تعداد ثبت‌ها در سال‌ها چطور تغییر کرده؟">
+        <p class="source">جدول شاهد: <a href="tables/yearly.csv">yearly.csv</a></p></section><section id="Q07"><h2>Q07 — کدوم ماه نرخ ثبت بالاتری داشت؟</h2>
+        <p>در بازه مقایسه‌ای، ماه 3 با 17.885 رخداد در روز بالاتر بود. این نتیجه اثبات رابطه فصل و زلزله نیست.</p><img src="figures/08_monthly_rates.png" alt="کدوم ماه نرخ ثبت بالاتری داشت؟">
+        <p class="source">جدول شاهد: <a href="tables/monthly.csv">monthly.csv</a></p></section><section id="Q08"><h2>Q08 — بزرگی زلزله‌های کشورها چه فرقی داشت؟</h2>
+        <p>میانگین در داده مقایسه‌ای: Chile: 4.863; Indonesia: 4.847; Japan: 4.820. فرض‌ها و p آزمون‌ها در جدول آماری آمده؛ تعبیر آن‌ها اکتشافی است.</p><img src="figures/14_country_magnitude_boxplot.png" alt="بزرگی زلزله‌های کشورها چه فرقی داشت؟">
+        <p class="source">جدول شاهد: <a href="tables/country_comparison.csv">country_comparison.csv</a></p></section><section id="Q09"><h2>Q09 — بیشتر زلزله‌ها در چه عمقی بودن؟</h2>
+        <p>گروه Shallow &lt;=70 با 3,058,777 رخداد بیشترین تعداد را داشت. میانه عمق 7.997 کیلومتر است.</p><img src="figures/11_depth_and_scatter.png" alt="بیشتر زلزله‌ها در چه عمقی بودن؟">
+        <p class="source">جدول شاهد: <a href="tables/depth_groups.csv">depth_groups.csv</a></p></section><section id="Q10"><h2>Q10 — عمق و بزرگی با هم رابطه دارن؟</h2>
+        <p>ضریب پیرسون در کل زوج‌های دارای داده 0.3596 است. در نمونه آزمون با آستانه ۴٫۵ و سال‌های میانی، ضریب 0.0069 بود؛ دامنه دو محاسبه فرق دارد و رابطه به انتخاب داده حساس است. همبستگی علت را مشخص نمی‌کنه.</p><img src="figures/12_correlation_heatmap.png" alt="عمق و بزرگی با هم رابطه دارن؟">
+        <p class="source">جدول شاهد: <a href="tables/correlation.csv">correlation.csv</a></p></section><section id="Q11"><h2>Q11 — بزرگی در گروه‌های عمق چه فرقی داره؟</h2>
+        <p>میانگین هر گروه: Shallow &lt;=70: 1.678; Intermediate 70-300: 2.712; Deep &gt;300: 4.343. مقایسه توصیفی است؛ اندازه گروه‌ها برابر نیست.</p><img src="figures/13_depth_group_comparison.png" alt="بزرگی در گروه‌های عمق چه فرقی داره؟">
+        <p class="source">جدول شاهد: <a href="tables/depth_groups.csv">depth_groups.csv</a></p></section><section id="Q12"><h2>Q12 — کدوم کشور سهم بالاتری از رخدادهای بزرگ داشت؟</h2>
+        <p>در گروه‌های حداقل ۱۰۰ رخدادی و آستانه مشترک، Panama با سهم 7.71% برای بزرگی حداقل ۶ اول بود. مخرج، رخدادهای حداقل ۴٫۵ همان بازه است.</p><img src="figures/15_strong_event_share.png" alt="کدوم کشور سهم بالاتری از رخدادهای بزرگ داشت؟">
+        <p class="source">جدول شاهد: <a href="tables/strong_event_share.csv">strong_event_share.csv</a></p></section>
+    <section id="tests"><h2>آزمون‌های آماری</h2>
+    <p>فرضیه‌ها، حجم نمونه و محدودیت هر آزمون در جدول کامل آمده. این نتایج اکتشافی‌اند؛ استقلال رخدادها و سال‌ها تضمین نشده و p-value اهمیت عملی تفاوت را مشخص نمی‌کنه. Student و ANOVA کلاسیک مقایسه مشروط هستند.</p>
+    <div class="table-wrap"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>test</th>
+      <th>statistic</th>
+      <th>p_value</th>
+      <th>p_bonferroni</th>
+      <th>decision_adjusted</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Shapiro - Japan</td>
+      <td>0.75722</td>
+      <td>6.217e-36</td>
+      <td>—</td>
+      <td>این ردیف جزو خانواده مقایسه‌های اصلی نیست</td>
+    </tr>
+    <tr>
+      <td>Shapiro - Chile</td>
+      <td>0.78038</td>
+      <td>1.3563e-34</td>
+      <td>—</td>
+      <td>این ردیف جزو خانواده مقایسه‌های اصلی نیست</td>
+    </tr>
+    <tr>
+      <td>Shapiro - Indonesia</td>
+      <td>0.81222</td>
+      <td>1.4811e-32</td>
+      <td>—</td>
+      <td>این ردیف جزو خانواده مقایسه‌های اصلی نیست</td>
+    </tr>
+    <tr>
+      <td>Levene</td>
+      <td>4.559</td>
+      <td>0.010545</td>
+      <td>—</td>
+      <td>این ردیف جزو خانواده مقایسه‌های اصلی نیست</td>
+    </tr>
+    <tr>
+      <td>Welch independent t</td>
+      <td>-3.0027</td>
+      <td>0.0027099</td>
+      <td>0.024389</td>
+      <td>رد H0 پس از اصلاح ساده چندگانه</td>
+    </tr>
+    <tr>
+      <td>Student independent t</td>
+      <td>-3.0027</td>
+      <td>0.0027094</td>
+      <td>—</td>
+      <td>این ردیف جزو خانواده مقایسه‌های اصلی نیست</td>
+    </tr>
+    <tr>
+      <td>One-way ANOVA</td>
+      <td>4.9251</td>
+      <td>0.0073211</td>
+      <td>—</td>
+      <td>این ردیف جزو خانواده مقایسه‌های اصلی نیست</td>
+    </tr>
+    <tr>
+      <td>Mann-Whitney U</td>
+      <td>4.6546e+05</td>
+      <td>0.0068267</td>
+      <td>0.06144</td>
+      <td>پس از اصلاح، شواهد کافی برای رد H0 نداریم</td>
+    </tr>
+    <tr>
+      <td>Two-sample KS</td>
+      <td>0.067</td>
+      <td>0.022439</td>
+      <td>0.20195</td>
+      <td>پس از اصلاح، شواهد کافی برای رد H0 نداریم</td>
+    </tr>
+    <tr>
+      <td>One-sample t</td>
+      <td>-15.747</td>
+      <td>2.4347e-16</td>
+      <td>2.1913e-15</td>
+      <td>رد H0 پس از اصلاح ساده چندگانه</td>
+    </tr>
+    <tr>
+      <td>Shapiro paired differences</td>
+      <td>0.95732</td>
+      <td>0.23174</td>
+      <td>—</td>
+      <td>این ردیف جزو خانواده مقایسه‌های اصلی نیست</td>
+    </tr>
+    <tr>
+      <td>Paired t</td>
+      <td>-2.7598</td>
+      <td>0.009622</td>
+      <td>0.086598</td>
+      <td>پس از اصلاح، شواهد کافی برای رد H0 نداریم</td>
+    </tr>
+    <tr>
+      <td>Wilcoxon paired</td>
+      <td>137</td>
+      <td>0.016533</td>
+      <td>0.1488</td>
+      <td>پس از اصلاح، شواهد کافی برای رد H0 نداریم</td>
+    </tr>
+    <tr>
+      <td>Chi-square independence</td>
+      <td>15.601</td>
+      <td>0.00040943</td>
+      <td>0.0036849</td>
+      <td>رد H0 پس از اصلاح ساده چندگانه</td>
+    </tr>
+    <tr>
+      <td>Chi-square goodness of fit</td>
+      <td>934.48</td>
+      <td>2.3885e-193</td>
+      <td>2.1497e-192</td>
+      <td>رد H0 پس از اصلاح ساده چندگانه</td>
+    </tr>
+    <tr>
+      <td>Pearson</td>
+      <td>0.0069336</td>
+      <td>0.70423</td>
+      <td>1</td>
+      <td>پس از اصلاح، شواهد کافی برای رد H0 نداریم</td>
+    </tr>
+  </tbody>
+</table></div>
+    <p><a href="tables/statistical_tests.csv">جدول کامل آزمون‌ها</a> — <a href="tables/test_coverage.csv">پوشش آزمون‌های استاد</a></p></section>
+    <section id="gallery"><h2>نمودارهای تکمیلی</h2>
+    <p>کد و توضیح نمودارها در نوت‌بوک است. شکل‌های دارای نمونه‌گیری، نمونه ثابت دارند؛ شمارش‌های اصلی از کل داده هستند.</p><figure><img loading="lazy" src="figures/01_missing_before.png" alt="01_missing_before"><figcaption dir="ltr">01_missing_before</figcaption></figure><figure><img loading="lazy" src="figures/02_boxplots_outliers.png" alt="02_boxplots_outliers"><figcaption dir="ltr">02_boxplots_outliers</figcaption></figure><figure><img loading="lazy" src="figures/03_depth_transform.png" alt="03_depth_transform"><figcaption dir="ltr">03_depth_transform</figcaption></figure><figure><img loading="lazy" src="figures/09_year_month_heatmap.png" alt="09_year_month_heatmap"><figcaption dir="ltr">09_year_month_heatmap</figcaption></figure><figure><img loading="lazy" src="figures/10_cumulative_events.png" alt="10_cumulative_events"><figcaption dir="ltr">10_cumulative_events</figcaption></figure><figure><img loading="lazy" src="figures/16_magnitude_bands.png" alt="16_magnitude_bands"><figcaption dir="ltr">16_magnitude_bands</figcaption></figure><figure><img loading="lazy" src="figures/17_world_map.png" alt="17_world_map"><figcaption dir="ltr">17_world_map</figcaption></figure><figure><img loading="lazy" src="figures/19_kde_qq.png" alt="19_kde_qq"><figcaption dir="ltr">19_kde_qq</figcaption></figure><figure><img loading="lazy" src="figures/20_depth_magnitude_hexbin.png" alt="20_depth_magnitude_hexbin"><figcaption dir="ltr">20_depth_magnitude_hexbin</figcaption></figure><figure><img loading="lazy" src="figures/21_pairplot.png" alt="21_pairplot"><figcaption dir="ltr">21_pairplot</figcaption></figure><figure><img loading="lazy" src="figures/22_ecdf.png" alt="22_ecdf"><figcaption dir="ltr">22_ecdf</figcaption></figure><figure><img loading="lazy" src="figures/23_status_flags.png" alt="23_status_flags"><figcaption dir="ltr">23_status_flags</figcaption></figure><figure><img loading="lazy" src="figures/24_test_samples.png" alt="24_test_samples"><figcaption dir="ltr">24_test_samples</figcaption></figure><figure><img loading="lazy" src="figures/25_paired_tests.png" alt="25_paired_tests"><figcaption dir="ltr">25_paired_tests</figcaption></figure><figure><img loading="lazy" src="figures/26_chi_square.png" alt="26_chi_square"><figcaption dir="ltr">26_chi_square</figcaption></figure><figure><img loading="lazy" src="figures/27_paired_qq.png" alt="27_paired_qq"><figcaption dir="ltr">27_paired_qq</figcaption></figure><figure><img loading="lazy" src="figures/28_numeric_histograms.png" alt="28_numeric_histograms"><figcaption dir="ltr">28_numeric_histograms</figcaption></figure><figure><img loading="lazy" src="figures/29_categorical_counts.png" alt="29_categorical_counts"><figcaption dir="ltr">29_categorical_counts</figcaption></figure><figure><img loading="lazy" src="figures/30_moving_average.png" alt="30_moving_average"><figcaption dir="ltr">30_moving_average</figcaption></figure><figure><img loading="lazy" src="figures/31_scaled_yearly_comparison.png" alt="31_scaled_yearly_comparison"><figcaption dir="ltr">31_scaled_yearly_comparison</figcaption></figure></section>
+    <section><h2>فایل‌های همراه</h2>
+    <p><a href="../notebooks/earthquake_analysis.ipynb">نوت‌بوک</a> — <a href="tables/cleaning_log.csv">گزارش پاک‌سازی</a> —
+    <a href="tables/final_information.csv">جدول نهایی</a> — <a href="interactive/world_map.html">نقشه تعاملی آفلاین</a> —
+    <a href="interactive/yearly.html">روند سالانه</a> — <a href="interactive/depth_3d.html">نمودار سه‌بعدی</a></p>
+    <p>منبع اصلی <a href="https://www.kaggle.com/datasets/alessandrolobello/the-ultimate-earthquake-dataset-from-1990-2023">Kaggle</a> است؛ نسخه دریافت‌شده، تقسیم‌شده عمومی است و تطابق کامل با دانلود اصلی تأیید نشده. جزئیات در README و manifest است.</p></section>
+    </main></body></html>

@@ -1,0 +1,171 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "Cleaning counts reconcile",
+      "passed": true
+    },
+    {
+      "check": "Cleaning stages connect",
+      "passed": true
+    },
+    {
+      "check": "Annual counts cover full clean dataset",
+      "passed": true
+    },
+    {
+      "check": "Country counts include accounted unknowns",
+      "passed": true
+    },
+    {
+      "check": "Puerto Rico is kept as a separate territory label",
+      "passed": true
+    },
+    {
+      "check": "Ambiguous Georgia is not silently assigned",
+      "passed": true
+    },
+    {
+      "check": "12 answered questions",
+      "passed": true
+    },
+    {
+      "check": "Evidence files for Q01",
+      "passed": true
+    },
+    {
+      "check": "Evidence files for Q02",
+      "passed": true
+    },
+    {
+      "check": "Evidence files for Q03",
+      "passed": true
+    },
+    {
+      "check": "Evidence files for Q04",
+      "passed": true
+    },
+    {
+      "check": "Evidence files for Q05",
+      "passed": true
+    },
+    {
+      "check": "Evidence files for Q06",
+      "passed": true
+    },
+    {
+      "check": "Evidence files for Q07",
+      "passed": true
+    },
+    {
+      "check": "Evidence files for Q08",
+      "passed": true
+    },
+    {
+      "check": "Evidence files for Q09",
+      "passed": true
+    },
+    {
+      "check": "Evidence files for Q10",
+      "passed": true
+    },
+    {
+      "check": "Evidence files for Q11",
+      "passed": true
+    },
+    {
+      "check": "Evidence files for Q12",
+      "passed": true
+    },
+    {
+      "check": "All calculated p-values finite and within [0,1]",
+      "passed": true
+    },
+    {
+      "check": "Bonferroni values reconcile",
+      "passed": true
+    },
+    {
+      "check": "Real paired years unique and complete",
+      "passed": true
+    },
+    {
+      "check": "Foreign keys valid",
+      "passed": true
+    },
+    {
+      "check": "SQL event count matches declared scope",
+      "passed": true
+    },
+    {
+      "check": "SQL scope threshold respected",
+      "passed": true
+    },
+    {
+      "check": "SQL summary covers full data",
+      "passed": true
+    },
+    {
+      "check": "SQL joins preserve event rows",
+      "passed": true
+    },
+    {
+      "check": "SQLite integrity",
+      "passed": true
+    },
+    {
+      "check": "Processed data contains all clean rows",
+      "passed": true
+    },
+    {
+      "check": "31 saved analytical figures",
+      "passed": true
+    },
+    {
+      "check": "3 interactive figures",
+      "passed": true
+    },
+    {
+      "check": "Notebook fully executed in order",
+      "passed": true
+    },
+    {
+      "check": "Notebook has no error output",
+      "passed": true
+    },
+    {
+      "check": "Processed column count matches overview",
+      "passed": true
+    },
+    {
+      "check": "Original columns match data dictionary",
+      "passed": true
+    },
+    {
+      "check": "Python script contains all notebook code cells",
+      "passed": true
+    },
+    {
+      "check": "HTML report contains current answers",
+      "passed": true
+    },
+    {
+      "check": "Q08 numeric evidence points to full group means",
+      "passed": true
+    },
+    {
+      "check": "CV is not presented for magnitude or geographic coordinates",
+      "passed": true
+    },
+    {
+      "check": "Local coastline coordinates are valid",
+      "passed": true
+    },
+    {
+      "check": "Code has no personal Windows user directory",
+      "passed": true
+    }
+  ],
+  "scope": "Local Python verification. Colab cloud execution not performed.",
+  "notebook_code_cells": 24
+}
