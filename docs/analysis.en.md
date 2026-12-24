@@ -19,11 +19,11 @@ Start with the notebooks to read or present the analysis:
 | [Database and SQL](../notebooks/database_queries.ipynb) | Reading tables, JOIN, GROUP BY, and filtering in Jupyter |
 | [Colab setup](../notebooks/colab_start.ipynb) | Instructions for Colab; an actual cloud run has not been verified |
 
-The statistical and SQL notebooks use the data and database included in the package. Run the main notebook to rebuild them from the raw data. `app.py` and `api.py` provide the Streamlit and FastAPI features; they are not needed just to read the analysis.
+The statistical and SQL notebooks need the processed data and database. Run `python download_data.py`, then the main notebook or `python run_analysis.py` to create them. `app.py` and `api.py` provide the Streamlit and FastAPI features; they are not needed just to read the analysis.
 
 The main file is **`notebooks/earthquake_analysis.ipynb`**. It includes saved cell outputs and can also be run from the beginning. **`run_analysis.py`** contains the same analysis code for direct execution with Python.
 
-The full ZIP includes compressed raw data, processed data, the database, tables, charts, the app, and the API. You can view the results without downloading the data again. This English README explains the project; notebook comments, generated text, and some output tables remain in Persian. The code examples below are copied unchanged from the main notebook.
+The repository includes code, executed notebooks, tables, and charts. Raw data, Parquet, and SQLite are not tracked in Git. Saved results can be read directly; rerunning the analysis requires `python download_data.py` followed by `python run_analysis.py`. This English README explains the project; notebook comments, generated text, and some output tables remain in Persian. The code examples below are copied unchanged from the main notebook.
 
 ## A few results from this dataset
 
@@ -77,7 +77,7 @@ Choose **Restart Kernel and Run All**. A full run rebuilds the tables, charts, H
 
 **`notebooks/colab_start.ipynb`** contains the setup steps:
 
-1. Put the complete project ZIP in Google Drive.
+1. Download the repository using Code → Download ZIP and put that archive in Google Drive.
 2. Open `colab_start.ipynb` in Colab and mount Drive.
 3. Set the ZIP path in the relevant cell and extract it under `/content`.
 4. Install the libraries. If Colab requests a runtime restart after changing NumPy, restart and run the path setup cell again.

@@ -4,7 +4,7 @@
 
 Author: **shervin-farokhipour** · Data analysis course project
 
-[Answers](#answers) · [All charts](#charts) · [Full report and code](docs/analysis.en.md) · [Complete package](https://github.com/shervin-farokhipour/earthquake_analysis/releases/latest)
+[Answers](#answers) · [All charts](#charts) · [Full report and code](docs/analysis.en.md)
 
 This project examines earthquake magnitudes, countries and places with more recorded events, and changes in recording over time. The workflow covers data understanding, cleaning, descriptive statistics, grouping, maps, and relevant statistical tests using pandas, NumPy, SciPy, and statistical charts.
 
@@ -28,19 +28,20 @@ Recording coverage affects counts, so this is not a country hazard ranking. Magn
 | [Main notebook](notebooks/earthquake_analysis.ipynb) | Complete code, cleaning, analysis, and saved outputs |
 | [Statistical tests](notebooks/statistical_tests.ipynb) | Step-by-step statistical analysis |
 | [Database and SQL](notebooks/database_queries.ipynb) | SELECT, JOIN, and GROUP BY in Jupyter |
-| [Colab setup](notebooks/colab_start.ipynb) | Setup using the complete package |
+| [Colab setup](notebooks/colab_start.ipynb) | Setup using the downloaded repository |
 | [Full English report](docs/analysis.en.md) | Every stage, all 24 code sections, charts, and selected tables |
 | [HTML report](reports/report.html) | Open the downloaded file in a browser; Python is not needed to read it |
 | [Question-and-answer table](reports/tables/question_answers.csv) | All 12 questions, numerical answers, and evidence paths |
 
 Documentation is bilingual. Original notebook comments, generated text, and some CSV text fields remain in Persian. The full English report translates the explanations and selected tables; its code stays identical to the notebook.
 
-## Two ways to download
+## Download the repository
 
-- **Complete package:** download **`earthquake_analysis_complete.zip`** from the [latest Release](https://github.com/shervin-farokhipour/earthquake_analysis/releases/latest). It contains raw data, cleaned data, SQLite, and all outputs. A SHA-256 checksum file is provided alongside it.
-- **Repository source:** **Code → Download ZIP** or `git clone` provides code, notebooks, and lightweight outputs. Raw data, Parquet, and SQLite are excluded. Run `download_data.py` before `run_analysis.py`.
+Use **Code → Download ZIP** and extract the archive, or use `git clone`. The extracted folder is usually named `earthquake_analysis-master`.
 
-GitHub's automatically generated “Source code” release archives also contain only repository files. Select the specifically named `earthquake_analysis_complete.zip` asset for the package with data. If the repository is private, downloads require an account with access.
+The repository contains code, notebooks, tables, and charts. Raw data, Parquet, and SQLite are not tracked in Git. Run `download_data.py` and then `run_analysis.py` to prepare them. Saved outputs can be read without rerunning the analysis.
+
+If the repository is private, downloads require an account with access.
 
 ## Install and run
 
@@ -71,7 +72,7 @@ For cell-by-cell work, open the main notebook in Jupyter or VS Code, choose this
 .venv\Scripts\python.exe -m notebook
 ```
 
-The SQL and statistical notebooks need the processed data: use the full package or run the main analysis first. Several million rows require adequate memory and disk space. [Colab instructions](notebooks/colab_start.ipynb) are included; an actual cloud run has not been verified.
+Before running the SQL and statistical notebooks, download the data and run the main analysis to create Parquet and SQLite. Several million rows require adequate memory and disk space. [Colab instructions](notebooks/colab_start.ipynb) are included; an actual cloud run has not been verified.
 
 ## App and API
 
