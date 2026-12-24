@@ -10,6 +10,5 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 data/earthquakes.sqlite*
-reports/interactive/*.html
 *.zip
 .env

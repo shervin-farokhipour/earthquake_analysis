@@ -130,12 +130,11 @@
     "A dependency emits a Starlette/httpx deprecation warning; all API tests pass."
   ],
   "limitations": [
-    "Direct Kaggle file equality not verified.",
-    "Colab cloud execution not performed.",
-    "Fresh installation into a completely empty environment not tested.",
-    "Local validation reused some existing system packages."
+    "Actual Google Colab cloud execution has not been performed.",
+    "Equality with a direct Kaggle download has not been established; the six pinned mirror files were downloaded and verified.",
+    "Catalog coverage, text-based country assignment, magnitude-scale ambiguity, and statistical independence limitations remain as documented."
   ],
-  "last_review_date": "2026-12-23",
+  "last_review_date": "2026-12-24",
   "latest_notebook_execution": {
     "completed": true,
     "seconds": 124.2,
@@ -179,5 +178,121 @@
       "code_cells": 12,
       "errors": 0
     }
-  ]
+  ],
+  "publication_validation": {
+    "fresh_isolated_python_environment": true,
+    "pip_check": "No broken requirements found.",
+    "execution": [
+      {
+        "command": [
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "exit_code": 0,
+        "seconds": 15.5
+      },
+      {
+        "command": [
+          "run_analysis.py"
+        ],
+        "exit_code": 0,
+        "seconds": 110.1
+      },
+      {
+        "command": [
+          "verify_outputs.py"
+        ],
+        "exit_code": 0,
+        "seconds": 1.7
+      }
+    ],
+    "regenerated_tables_match": 30,
+    "fresh_download": {
+      "six_source_hashes_verified": true,
+      "uncompressed_data_matches_bundle": true,
+      "sha256": "be8fe1366b6ee86fc2396d7e96cd08acab3df2991ad93b19ff50e2a541b8a807"
+    },
+    "documentation_rendering": [
+      {
+        "name": "README.md",
+        "width": 1440,
+        "images": 34,
+        "broken": [],
+        "details": 1,
+        "codeBlocks": 0,
+        "overflow": false
+      },
+      {
+        "name": "README.md",
+        "width": 390,
+        "images": 34,
+        "broken": [],
+        "details": 1,
+        "codeBlocks": 0,
+        "overflow": false
+      },
+      {
+        "name": "README.en.md",
+        "width": 1440,
+        "images": 34,
+        "broken": [],
+        "details": 1,
+        "codeBlocks": 0,
+        "overflow": false
+      },
+      {
+        "name": "README.en.md",
+        "width": 390,
+        "images": 34,
+        "broken": [],
+        "details": 1,
+        "codeBlocks": 0,
+        "overflow": false
+      },
+      {
+        "name": "docs/analysis.md",
+        "width": 1440,
+        "images": 34,
+        "broken": [],
+        "details": 24,
+        "codeBlocks": 24,
+        "overflow": false
+      },
+      {
+        "name": "docs/analysis.md",
+        "width": 390,
+        "images": 34,
+        "broken": [],
+        "details": 24,
+        "codeBlocks": 24,
+        "overflow": false
+      },
+      {
+        "name": "docs/analysis.en.md",
+        "width": 1440,
+        "images": 34,
+        "broken": [],
+        "details": 24,
+        "codeBlocks": 24,
+        "overflow": false
+      },
+      {
+        "name": "docs/analysis.en.md",
+        "width": 390,
+        "images": 34,
+        "broken": [],
+        "details": 24,
+        "codeBlocks": 24,
+        "overflow": false
+      }
+    ],
+    "main_readme_code_sections": 0,
+    "full_report_code_sections": 24,
+    "images_per_language": 34,
+    "analysis_code_unchanged": true,
+    "scope": "Windows Python 3.11.4; actual Colab cloud execution not performed."
+  }
 }
