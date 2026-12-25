@@ -1,5 +1,5 @@
 ﻿item,requirement,evidence,status
-1,عنوان و ساختار,notebooks/earthquake_analysis.ipynb,انجام شد؛ نام دانشجو برای تکمیل شخصی خالی است
+1,عنوان و ساختار,notebooks/earthquake_analysis.ipynb,انجام شد؛ عنوان و شناسه تهیه‌کننده shervin-farokhipour ثبت شده است
 2,کتابخانه‌ها و seed,notebooks/earthquake_analysis.ipynb,انجام شد
 3,بارگذاری و نسخه خام,data/raw/earthquakes.csv.gz,انجام شد
 4,شناخت داده,reports/tables/data_dictionary.csv,انجام شد؛ info/describe/مفقود/تکرار/یکتایی
