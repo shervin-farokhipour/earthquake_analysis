@@ -5,7 +5,7 @@
   "notebook_fresh_execution": true,
   "python_script_execution": true,
   "unit_tests_passed": 13,
-  "output_checks_passed": 41,
+  "output_checks_passed": 42,
   "statistical_rows_recalculated": 16,
   "streamlit_cases": [
     {
@@ -134,12 +134,23 @@
     "Equality with a direct Kaggle download has not been established; the six pinned mirror files were downloaded and verified.",
     "Catalog coverage, text-based country assignment, magnitude-scale ambiguity, and statistical independence limitations remain as documented."
   ],
-  "last_review_date": "2026-12-25",
+  "last_review_date": "2026-12-26",
   "latest_notebook_execution": {
     "completed": true,
-    "seconds": 124.2,
+    "seconds": 135.8,
     "code_cells": 24,
-    "errors": []
+    "errors": [],
+    "inline_interactive_figures": 3,
+    "native_plotly_mime_outputs": true,
+    "repeated_javascript_bundles": false,
+    "notebook_bytes": 4450943,
+    "all_30_tables_unchanged": true,
+    "output_verification": "Passed 42 output checks.",
+    "titles": [
+      "Annual recorded earthquakes",
+      "Recorded earthquakes: fixed sample; longitude / latitude",
+      "Location and negative depth: fixed sample"
+    ]
   },
   "study_notebooks": [
     {
@@ -629,6 +640,35 @@
       "Python": 104185,
       "source": "https://api.github.com/repos/shervin-farokhipour/earthquake_analysis/languages",
       "generated_html_not_counted": true
+    }
+  },
+  "inline_plotly_verification": {
+    "date": "2026-12-26",
+    "execution": {
+      "completed": true,
+      "seconds": 135.8,
+      "code_cells": 24,
+      "errors": [],
+      "inline_interactive_figures": 3,
+      "native_plotly_mime_outputs": true,
+      "repeated_javascript_bundles": false,
+      "notebook_bytes": 4450943,
+      "all_30_tables_unchanged": true,
+      "output_verification": "Passed 42 output checks.",
+      "titles": [
+        "Annual recorded earthquakes",
+        "Recorded earthquakes: fixed sample; longitude / latitude",
+        "Location and negative depth: fixed sample"
+      ]
+    },
+    "interaction": {
+      "inline_charts_rendered": 3,
+      "zoom_verified": true,
+      "rotation_verified": true,
+      "browser_errors": [],
+      "network_blocked": true,
+      "blocked_optional_requests": [],
+      "scope": "Charts reconstructed directly from the saved Jupyter Plotly MIME outputs. Not a Colab cloud test."
     }
   }
 }

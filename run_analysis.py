@@ -524,22 +524,31 @@ axes[0].set(title='Review status',ylabel='Count');axes[1].set(title='Tsunami inf
 save_plot('23_status_flags')
 
 # ### ۸.۸. نمودارهای تعاملی با Plotly
-# فایل‌های HTML را می‌شه بدون اجرای پایتون باز کرد. در نقشه تعاملی برای سبک موندن فایل، نمونه مشخص استفاده می‌کنم. نمودار سه‌بعدی هم موقعیت و عمق رو نشان می‌ده؛ ارتفاعِ معکوس‌شده عمق، مدل زمین‌شناسی نیست.
-# نقشه تعاملی، طول و عرض جغرافیایی و خطوط ساحلی محلی را نشان می‌دهد؛ برای نمایش آن فایل نقشه‌ای از اینترنت دریافت نمی‌شود.
+# هر سه نمودار پایین همین سلول داخل نوت‌بوک نمایش داده می‌شن. می‌تونی زوم کنی، روی نقطه‌ها بری و نمودار سه‌بعدی رو بچرخونی. دستور `show` نمایش داخل نوت‌بوک رو انجام می‌ده؛ `write_html` هم یک نسخه جدا برای بازکردن در مرورگر ذخیره می‌کنه.
+#
+# در نقشه تعاملی برای سبک موندن فایل، نمونه مشخص استفاده می‌کنم. نمودار سه‌بعدی موقعیت و عمق رو نشان می‌ده؛ ارتفاعِ معکوس‌شده عمق، مدل زمین‌شناسی نیست. نقشه از طول و عرض جغرافیایی و خطوط ساحلی محلی استفاده می‌کنه.
+#
+# برای تعامل، نوت‌بوک رو در ژوپیتر باز کن و سلول‌ها رو به‌ترتیب اجرا کن. پیش‌نمایش GitHub جای محیط اجرای ژوپیتر نیست. نسخه‌های HTML هم بدون اجرای پایتون و بدون اینترنت باز می‌شن.
 
 # %% Notebook code cell 36
 interactive_folder=ROOT/'reports/interactive'
 fig=px.line(yearly,x='year',y=['count','strong_count'],title='Annual recorded earthquakes')
 fig.write_html(interactive_folder/'yearly.html',include_plotlyjs=True)
+if get_ipython() is not None:
+    fig.show()
 geo=map_sample.head(15000).copy()
 fig=interactive_map(geo, 'Recorded earthquakes: fixed sample; longitude / latitude')
 fig.write_html(interactive_folder/'world_map.html',include_plotlyjs=True)
+if get_ipython() is not None:
+    fig.show()
 small=plot_sample.dropna(subset=['depth']).head(3000).copy()
 small['below_reference_km']=-small['depth']
 fig=px.scatter_3d(small,x='longitude',y='latitude',z='below_reference_km',color='magnitude',
     title='Location and negative depth: fixed sample',opacity=.5)
 fig.write_html(interactive_folder/'depth_3d.html',include_plotlyjs=True)
-print('Interactive HTML files saved in reports/interactive')
+if get_ipython() is not None:
+    fig.show()
+print('Browser copies saved in reports/interactive')
 
 # ### ۸.۹. پوشش تک‌متغیره و مقایسه روندها
 # برای تمام ستون‌های عددیِ تحلیلی هیستوگرام می‌کشم؛ شناسه و زمان Unix را به‌عنوان اندازه‌گیری فیزیکی تفسیر نمی‌کنم. نمودار میانگین متحرک فقط نوسان ثبت ماهانه را نرم می‌کند. استانداردسازی روندها برای دیدن شکل تغییره و واحدها را یکسانِ فیزیکی نمی‌کند.

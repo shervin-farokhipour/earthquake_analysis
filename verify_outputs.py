@@ -55,6 +55,11 @@ nb = nbformat.read(ROOT/'notebooks/earthquake_analysis.ipynb', as_version=4)
 code_cells = [cell for cell in nb.cells if cell.cell_type == 'code']
 check('Notebook fully executed in order', [cell.execution_count for cell in code_cells] == list(range(1, len(code_cells)+1)))
 check('Notebook has no error output', not any(output.output_type == 'error' for cell in code_cells for output in cell.outputs))
+inline_figures = [output.data['application/vnd.plotly.v1+json']
+                  for cell in code_cells for output in cell.outputs
+                  if 'application/vnd.plotly.v1+json' in output.get('data', {})]
+check('Three interactive charts saved inside the notebook',
+      len(inline_figures) == 3 and all(figure.get('data') and figure.get('layout') for figure in inline_figures))
 metadata = pq.ParquetFile(ROOT/'data/processed/earthquakes.parquet')
 check('Processed column count matches overview', len(metadata.schema_arrow.names) == overview['clean_columns'])
 check('Original columns match data dictionary', len(pd.read_csv(tables/'data_dictionary.csv')) == overview['raw_columns'])

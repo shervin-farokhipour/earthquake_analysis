@@ -156,7 +156,7 @@ t یک‌نمونه‌ای، Welch و نسخه مستقل کلاسیک، t زو�
 
 ۳۱ فایل شکل شامل هیستوگرام، KDE، میله‌ای افقی و عمودی، دایره‌ای، خطی، تجمعی، میانگین متحرک، جعبه‌ای، ویولن، پراکندگی، چگالی دوبعدی، ECDF، هیت‌مپ، Pair Plot، Q–Q، نقشه Basemap و شکل‌های آزمون‌ها ساخته می‌شه. بعضی فایل‌ها چند نمودار کنار هم دارند.
 
-سه HTML تعاملی برای روند سالانه، نقشه جهان و پراکندگی سه‌بعدی هم در `reports/interactive` هستند و بدون نیاز به اینترنت قابل نمایش‌اند. نقشه تعاملی از طول و عرض جغرافیایی و خطوط ساحلی محلیِ Basemap استفاده می‌کنه؛ فایل نقشه‌ای از اینترنت نمی‌گیره. دو نقشه ثابت Basemap هم جدا موجودند. نمودار شمعی، ROC و ماتریس خطا به این مسئله ربط ندارند و اضافه نشده‌اند. نمودارها عنوان و واحد دارند و توضیحشان در نوت‌بوک است.
+سه نمودار تعاملیِ روند سالانه، نقشه جهان و پراکندگی سه‌بعدی داخل بخش ۸.۸ نوت‌بوک نمایش داده می‌شن. نسخه جدا برای مرورگر هم در `reports/interactive` ذخیره می‌شه و بدون اینترنت قابل نمایش است. نقشه تعاملی از طول و عرض جغرافیایی و خطوط ساحلی محلیِ Basemap استفاده می‌کنه؛ فایل نقشه‌ای از اینترنت نمی‌گیره. دو نقشه ثابت Basemap هم جدا موجودند. نمودار شمعی، ROC و ماتریس خطا به این مسئله ربط ندارند و اضافه نشده‌اند. نمودارها عنوان و واحد دارند و توضیحشان در نوت‌بوک است.
 
 ## پوشه‌ها
 
@@ -1058,8 +1058,11 @@ save_plot('23_status_flags')
 [بازکردن تصویر در اندازه اصلی](../reports/figures/23_status_flags.png)
 
 ##### ۸.۸. نمودارهای تعاملی با Plotly
-فایل‌های HTML را می‌شه بدون اجرای پایتون باز کرد. در نقشه تعاملی برای سبک موندن فایل، نمونه مشخص استفاده می‌کنم. نمودار سه‌بعدی هم موقعیت و عمق رو نشان می‌ده؛ ارتفاعِ معکوس‌شده عمق، مدل زمین‌شناسی نیست.
-نقشه تعاملی، طول و عرض جغرافیایی و خطوط ساحلی محلی را نشان می‌دهد؛ برای نمایش آن فایل نقشه‌ای از اینترنت دریافت نمی‌شود.
+هر سه نمودار پایین همین سلول داخل نوت‌بوک نمایش داده می‌شن. می‌تونی زوم کنی، روی نقطه‌ها بری و نمودار سه‌بعدی رو بچرخونی. دستور `show` نمایش داخل نوت‌بوک رو انجام می‌ده؛ `write_html` هم یک نسخه جدا برای بازکردن در مرورگر ذخیره می‌کنه.
+
+در نقشه تعاملی برای سبک موندن فایل، نمونه مشخص استفاده می‌کنم. نمودار سه‌بعدی موقعیت و عمق رو نشان می‌ده؛ ارتفاعِ معکوس‌شده عمق، مدل زمین‌شناسی نیست. نقشه از طول و عرض جغرافیایی و خطوط ساحلی محلی استفاده می‌کنه.
+
+برای تعامل، نوت‌بوک رو در ژوپیتر باز کن و سلول‌ها رو به‌ترتیب اجرا کن. پیش‌نمایش GitHub جای محیط اجرای ژوپیتر نیست. نسخه‌های HTML هم بدون اجرای پایتون و بدون اینترنت باز می‌شن.
 
 <details>
 <summary>کد این مرحله — سلول 36</summary>
@@ -1068,15 +1071,21 @@ save_plot('23_status_flags')
 interactive_folder=ROOT/'reports/interactive'
 fig=px.line(yearly,x='year',y=['count','strong_count'],title='Annual recorded earthquakes')
 fig.write_html(interactive_folder/'yearly.html',include_plotlyjs=True)
+if get_ipython() is not None:
+    fig.show()
 geo=map_sample.head(15000).copy()
 fig=interactive_map(geo, 'Recorded earthquakes: fixed sample; longitude / latitude')
 fig.write_html(interactive_folder/'world_map.html',include_plotlyjs=True)
+if get_ipython() is not None:
+    fig.show()
 small=plot_sample.dropna(subset=['depth']).head(3000).copy()
 small['below_reference_km']=-small['depth']
 fig=px.scatter_3d(small,x='longitude',y='latitude',z='below_reference_km',color='magnitude',
     title='Location and negative depth: fixed sample',opacity=.5)
 fig.write_html(interactive_folder/'depth_3d.html',include_plotlyjs=True)
-print('Interactive HTML files saved in reports/interactive')
+if get_ipython() is not None:
+    fig.show()
+print('Browser copies saved in reports/interactive')
 ```
 
 </details>
@@ -1461,25 +1470,25 @@ print('Analysis finished. Raw data was not modified.')
 <a id="interactive-previews"></a>
 ### نمودارهای تعاملی و پیش‌نمایش
 
-GitHub فایل HTML تعاملی را داخل README اجرا نمی‌کند. تصویر هر نمودار اینجا نمایش داده شده؛ برای زوم، چرخاندن نمودار سه‌بعدی و دیدن اطلاعات نقطه‌ها، فایل HTML را از بسته استخراج کن و در مرورگر باز کن. هر سه فایل برای نمایش آفلاین آماده‌اند. تصویرها پیش‌نمایش نسخه همراه هستند.
+هر سه نمودار داخل [بخش ۸.۸ نوت‌بوک اصلی](../notebooks/earthquake_analysis.ipynb) هم تعاملی هستند. نوت‌بوک رو در ژوپیتر باز کن و سلول‌ها رو به‌ترتیب اجرا کن تا زوم، اطلاعات نقطه‌ها و چرخش سه‌بعدی فعال باشند. اینجا در GitHub پیش‌نمایش ثابت نمایش داده می‌شه. لینک‌های پایین، نسخه جدا برای بازکردن آفلاین در مرورگرند.
 
 #### روند سالانه تعاملی
 
 ![روند سالانه تعاملی](../reports/interactive/previews/yearly.png)
 
-[فایل HTML تعاملی](../reports/interactive/yearly.html)
+[نسخه جدا برای مرورگر (HTML)](../reports/interactive/yearly.html)
 
 #### نقشه تعاملی جهان
 
 ![نقشه تعاملی جهان](../reports/interactive/previews/world_map.png)
 
-[فایل HTML تعاملی](../reports/interactive/world_map.html)
+[نسخه جدا برای مرورگر (HTML)](../reports/interactive/world_map.html)
 
 #### موقعیت و عمق در سه بعد
 
 ![موقعیت و عمق در سه بعد](../reports/interactive/previews/depth_3d.png)
 
-[فایل HTML تعاملی](../reports/interactive/depth_3d.html)
+[نسخه جدا برای مرورگر (HTML)](../reports/interactive/depth_3d.html)
 
 <a id="output-tables"></a>
 ### جدول‌های خروجی

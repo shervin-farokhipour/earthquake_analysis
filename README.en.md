@@ -193,25 +193,25 @@ Expand the gallery below. Explanations and code for each chart are in the [full 
 
 ## Interactive charts
 
-GitHub does not execute interactive HTML inside a README. Static previews appear below; open the HTML files from the downloaded package in a browser. All three support offline interaction.
+All three charts are interactive inside [section 8.8 of the main notebook](notebooks/earthquake_analysis.ipynb). Open it in Jupyter and run the cells in order to zoom, inspect points, and rotate the 3D view. GitHub displays static previews here. The links below are optional standalone HTML copies for offline browser viewing.
 
 ### Yearly trend
 
 ![Yearly trend](reports/interactive/previews/yearly.png)
 
-[Interactive HTML file](reports/interactive/yearly.html)
+[Standalone browser copy (HTML)](reports/interactive/yearly.html)
 
 ### World map
 
 ![World map](reports/interactive/previews/world_map.png)
 
-[Interactive HTML file](reports/interactive/world_map.html)
+[Standalone browser copy (HTML)](reports/interactive/world_map.html)
 
 ### 3D location and depth
 
 ![3D location and depth](reports/interactive/previews/depth_3d.png)
 
-[Interactive HTML file](reports/interactive/depth_3d.html)
+[Standalone browser copy (HTML)](reports/interactive/depth_3d.html)
 
 ## Data source
 

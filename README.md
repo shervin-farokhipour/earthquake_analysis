@@ -191,25 +191,25 @@ python3 -m venv .venv
 
 ## نمودارهای تعاملی
 
-گیت‌هاب HTML تعاملی را داخل README اجرا نمی‌کند. پیش‌نمایش‌ها پایین دیده می‌شوند؛ فایل HTML را از بستهٔ دانلودشده در مرورگر باز کن. هر سه فایل با امکانات تعاملی، بدون اینترنت قابل نمایش‌اند.
+هر سه نمودار داخل [بخش ۸.۸ نوت‌بوک اصلی](notebooks/earthquake_analysis.ipynb) هم تعاملی هستند. نوت‌بوک رو در ژوپیتر باز کن و سلول‌ها رو به‌ترتیب اجرا کن تا زوم، اطلاعات نقطه‌ها و چرخش سه‌بعدی فعال باشند. اینجا در GitHub پیش‌نمایش ثابت نمایش داده می‌شه. لینک‌های پایین، نسخه جدا برای بازکردن آفلاین در مرورگرند.
 
 ### روند سالانه
 
 ![روند سالانه](reports/interactive/previews/yearly.png)
 
-[فایل HTML تعاملی](reports/interactive/yearly.html)
+[نسخه جدا برای مرورگر (HTML)](reports/interactive/yearly.html)
 
 ### نقشهٔ جهان
 
 ![نقشهٔ جهان](reports/interactive/previews/world_map.png)
 
-[فایل HTML تعاملی](reports/interactive/world_map.html)
+[نسخه جدا برای مرورگر (HTML)](reports/interactive/world_map.html)
 
 ### موقعیت و عمق سه‌بعدی
 
 ![موقعیت و عمق سه‌بعدی](reports/interactive/previews/depth_3d.png)
 
-[فایل HTML تعاملی](reports/interactive/depth_3d.html)
+[نسخه جدا برای مرورگر (HTML)](reports/interactive/depth_3d.html)
 
 ## منبع داده
 

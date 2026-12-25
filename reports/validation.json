@@ -134,6 +134,10 @@
       "passed": true
     },
     {
+      "check": "Three interactive charts saved inside the notebook",
+      "passed": true
+    },
+    {
       "check": "Processed column count matches overview",
       "passed": true
     },

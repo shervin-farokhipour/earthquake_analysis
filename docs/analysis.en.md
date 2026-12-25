@@ -156,7 +156,7 @@ Methods that do not fit the data have reasons recorded: a Z test for a mean need
 
 The project produces 31 analytical PNG files, including histograms, KDE, horizontal and vertical bars, pie charts, lines, cumulative counts, moving averages, box plots, violin plots, scatter plots, two-dimensional density, ECDF, heatmaps, a pair plot, Q–Q plots, Basemap maps, and statistical-test figures. Some files contain multiple panels.
 
-Three interactive HTML files show yearly trends, a world map, and a 3D scatter plot. They work offline. The interactive map uses longitude, latitude, and local Basemap coastline data rather than fetching map files from the internet. Two static Basemap maps are also included. Candlesticks, ROC curves, and confusion matrices do not fit this analysis. Charts have titles and units, with explanations below and in the notebook.
+Three interactive charts show yearly trends, a world map, and a 3D scatter plot directly inside notebook section 8.8. Standalone browser copies are also saved in `reports/interactive` and work offline. The interactive map uses longitude, latitude, and local Basemap coastline data rather than fetching map files from the internet. Two static Basemap maps are also included. Candlesticks, ROC curves, and confusion matrices do not fit this analysis. Charts have titles and units, with explanations below and in the notebook.
 
 ## Project folders
 
@@ -1069,7 +1069,7 @@ save_plot('23_status_flags')
 
 ##### 8.8. Interactive Plotly charts
 
-The HTML charts open without Python. A fixed sample keeps the interactive map manageable. The 3D chart shows position and depth; inverted depth is not a geological model. The interactive map draws local coastlines against longitude and latitude without fetching online map files.
+All three charts appear directly below this notebook cell. You can zoom, inspect point details, and rotate the 3D chart. `show` displays the chart in the notebook; `write_html` saves a separate browser copy. A fixed sample keeps the map manageable. The 3D view shows position and depth; inverted depth is not a geological model. The map uses local coastlines. Open the notebook in Jupyter and run its cells in order to interact with the charts. GitHub previews are not a live Jupyter session. The standalone HTML copies remain usable offline without Python.
 
 <details>
 <summary>Code for this step — cell 36</summary>
@@ -1078,15 +1078,21 @@ The HTML charts open without Python. A fixed sample keeps the interactive map ma
 interactive_folder=ROOT/'reports/interactive'
 fig=px.line(yearly,x='year',y=['count','strong_count'],title='Annual recorded earthquakes')
 fig.write_html(interactive_folder/'yearly.html',include_plotlyjs=True)
+if get_ipython() is not None:
+    fig.show()
 geo=map_sample.head(15000).copy()
 fig=interactive_map(geo, 'Recorded earthquakes: fixed sample; longitude / latitude')
 fig.write_html(interactive_folder/'world_map.html',include_plotlyjs=True)
+if get_ipython() is not None:
+    fig.show()
 small=plot_sample.dropna(subset=['depth']).head(3000).copy()
 small['below_reference_km']=-small['depth']
 fig=px.scatter_3d(small,x='longitude',y='latitude',z='below_reference_km',color='magnitude',
     title='Location and negative depth: fixed sample',opacity=.5)
 fig.write_html(interactive_folder/'depth_3d.html',include_plotlyjs=True)
-print('Interactive HTML files saved in reports/interactive')
+if get_ipython() is not None:
+    fig.show()
+print('Browser copies saved in reports/interactive')
 ```
 
 </details>
@@ -1475,25 +1481,25 @@ Run the app with `streamlit run app.py` and the API with `uvicorn api:app --host
 <a id="interactive-previews"></a>
 ### Interactive charts and previews
 
-GitHub does not execute interactive HTML inside a README. Static previews appear below. To zoom, rotate the 3D chart, or inspect point information, extract the corresponding HTML file from the full package and open it in a browser. All three are prepared for offline display. These previews represent the bundled version.
+All three charts are interactive inside [section 8.8 of the main notebook](../notebooks/earthquake_analysis.ipynb). Open it in Jupyter and run the cells in order to zoom, inspect points, and rotate the 3D view. GitHub displays static previews here. The links below are optional standalone HTML copies for offline browser viewing.
 
 #### Interactive yearly trend
 
 ![Interactive yearly trend](../reports/interactive/previews/yearly.png)
 
-[Open the interactive HTML file](../reports/interactive/yearly.html)
+[Standalone browser copy (HTML)](../reports/interactive/yearly.html)
 
 #### Interactive world map
 
 ![Interactive world map](../reports/interactive/previews/world_map.png)
 
-[Open the interactive HTML file](../reports/interactive/world_map.html)
+[Standalone browser copy (HTML)](../reports/interactive/world_map.html)
 
 #### Location and depth in three dimensions
 
 ![Location and depth in three dimensions](../reports/interactive/previews/depth_3d.png)
 
-[Open the interactive HTML file](../reports/interactive/depth_3d.html)
+[Standalone browser copy (HTML)](../reports/interactive/depth_3d.html)
 
 <a id="output-tables"></a>
 ### Output tables
