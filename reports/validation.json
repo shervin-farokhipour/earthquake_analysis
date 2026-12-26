@@ -138,6 +138,26 @@
       "passed": true
     },
     {
+      "check": "All 30 tables displayed inside the notebook",
+      "passed": true
+    },
+    {
+      "check": "Summary tables are complete; large table previews are explicit",
+      "passed": true
+    },
+    {
+      "check": "All 12 answers have an embedded figure",
+      "passed": true
+    },
+    {
+      "check": "Three static previews accompany the interactive charts",
+      "passed": true
+    },
+    {
+      "check": "All 31 analytical figures are embedded in the notebook",
+      "passed": true
+    },
+    {
       "check": "Processed column count matches overview",
       "passed": true
     },
@@ -171,5 +191,5 @@
     }
   ],
   "scope": "Local Python verification. Colab cloud execution not performed.",
-  "notebook_code_cells": 24
+  "notebook_code_cells": 26
 }

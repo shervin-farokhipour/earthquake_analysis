@@ -1,11 +1,11 @@
 {
   "all_passed": true,
   "python": "3.11.4",
-  "notebook_code_cells": 24,
+  "notebook_code_cells": 26,
   "notebook_fresh_execution": true,
   "python_script_execution": true,
   "unit_tests_passed": 13,
-  "output_checks_passed": 42,
+  "output_checks_passed": 47,
   "statistical_rows_recalculated": 16,
   "streamlit_cases": [
     {
@@ -137,15 +137,15 @@
   "last_review_date": "2026-12-26",
   "latest_notebook_execution": {
     "completed": true,
-    "seconds": 135.8,
-    "code_cells": 24,
+    "seconds": 126.9,
+    "code_cells": 26,
     "errors": [],
     "inline_interactive_figures": 3,
     "native_plotly_mime_outputs": true,
     "repeated_javascript_bundles": false,
-    "notebook_bytes": 4450943,
+    "notebook_bytes": 8117616,
     "all_30_tables_unchanged": true,
-    "output_verification": "Passed 42 output checks.",
+    "output_verification": "Passed 47 output checks.",
     "titles": [
       "Annual recorded earthquakes",
       "Recorded earthquakes: fixed sample; longitude / latitude",
@@ -646,15 +646,15 @@
     "date": "2026-12-26",
     "execution": {
       "completed": true,
-      "seconds": 135.8,
-      "code_cells": 24,
+      "seconds": 126.9,
+      "code_cells": 26,
       "errors": [],
       "inline_interactive_figures": 3,
       "native_plotly_mime_outputs": true,
       "repeated_javascript_bundles": false,
-      "notebook_bytes": 4450943,
+      "notebook_bytes": 8117616,
       "all_30_tables_unchanged": true,
-      "output_verification": "Passed 42 output checks.",
+      "output_verification": "Passed 47 output checks.",
       "titles": [
         "Annual recorded earthquakes",
         "Recorded earthquakes: fixed sample; longitude / latitude",
@@ -670,5 +670,126 @@
       "blocked_optional_requests": [],
       "scope": "Charts reconstructed directly from the saved Jupyter Plotly MIME outputs. Not a Colab cloud test."
     }
+  },
+  "complete_notebook_results": {
+    "date": "2026-12-26",
+    "total_tables": 30,
+    "tables_shown_in_full": 27,
+    "large_tables_with_row_browser": 3,
+    "illustrated_answers": 12,
+    "analytical_figures": 31,
+    "interactive_figures": 3,
+    "embedded_static_previews": 3,
+    "display_verification": {
+      "images_loaded": 46,
+      "illustrated_answers": 12,
+      "tables_in_results_section": 30,
+      "catalogue_tables": 1,
+      "large_table_page_rows": 20,
+      "scope": "Saved notebook outputs rendered locally; interactive plots retain their native Jupyter outputs."
+    },
+    "pagination_verification": {
+      "passed": true,
+      "cases": [
+        {
+          "table": "nearby_places",
+          "total_rows": 29157,
+          "last_page_start": 29137,
+          "last_page_rows_verified": 20
+        },
+        {
+          "table": "scaling_example",
+          "total_rows": 20000,
+          "last_page_start": 19980,
+          "last_page_rows_verified": 20
+        },
+        {
+          "table": "statistical_sample",
+          "total_rows": 3000,
+          "last_page_start": 2980,
+          "last_page_rows_verified": 20
+        }
+      ]
+    },
+    "analysis_results_unchanged": true,
+    "documentation_routes_readers_to_notebook_instead_of_html_source": true
+  },
+  "latest_documentation_validation": {
+    "date": "2026-12-26",
+    "rendering": [
+      {
+        "name": "README.md",
+        "width": 1440,
+        "images": 34,
+        "broken": [],
+        "details": 1,
+        "codeBlocks": 0,
+        "overflow": false
+      },
+      {
+        "name": "README.md",
+        "width": 390,
+        "images": 34,
+        "broken": [],
+        "details": 1,
+        "codeBlocks": 0,
+        "overflow": false
+      },
+      {
+        "name": "README.en.md",
+        "width": 1440,
+        "images": 34,
+        "broken": [],
+        "details": 1,
+        "codeBlocks": 0,
+        "overflow": false
+      },
+      {
+        "name": "README.en.md",
+        "width": 390,
+        "images": 34,
+        "broken": [],
+        "details": 1,
+        "codeBlocks": 0,
+        "overflow": false
+      },
+      {
+        "name": "docs/analysis.md",
+        "width": 1440,
+        "images": 34,
+        "broken": [],
+        "details": 26,
+        "codeBlocks": 26,
+        "overflow": false
+      },
+      {
+        "name": "docs/analysis.md",
+        "width": 390,
+        "images": 34,
+        "broken": [],
+        "details": 26,
+        "codeBlocks": 26,
+        "overflow": false
+      },
+      {
+        "name": "docs/analysis.en.md",
+        "width": 1440,
+        "images": 34,
+        "broken": [],
+        "details": 26,
+        "codeBlocks": 26,
+        "overflow": false
+      },
+      {
+        "name": "docs/analysis.en.md",
+        "width": 390,
+        "images": 34,
+        "broken": [],
+        "details": 26,
+        "codeBlocks": 26,
+        "overflow": false
+      }
+    ],
+    "full_report_code_sections": 26
   }
 }

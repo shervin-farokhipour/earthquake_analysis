@@ -55,7 +55,7 @@ import seaborn as sns
 import plotly.express as px
 from scipy import stats
 from sklearn.preprocessing import StandardScaler, MinMaxScaler
-from IPython.display import display
+from IPython.display import display, Markdown, Image
 from IPython import get_ipython
 if get_ipython() is not None:
     get_ipython().run_line_magic('matplotlib', 'inline')
@@ -529,17 +529,23 @@ save_plot('23_status_flags')
 # در نقشه تعاملی برای سبک موندن فایل، نمونه مشخص استفاده می‌کنم. نمودار سه‌بعدی موقعیت و عمق رو نشان می‌ده؛ ارتفاعِ معکوس‌شده عمق، مدل زمین‌شناسی نیست. نقشه از طول و عرض جغرافیایی و خطوط ساحلی محلی استفاده می‌کنه.
 #
 # برای تعامل، نوت‌بوک رو در ژوپیتر باز کن و سلول‌ها رو به‌ترتیب اجرا کن. پیش‌نمایش GitHub جای محیط اجرای ژوپیتر نیست. نسخه‌های HTML هم بدون اجرای پایتون و بدون اینترنت باز می‌شن.
+#
+# پیش‌نمایش ثابت هر سه نمودار هم داخل خروجی سلول ذخیره می‌شه تا هنگام مطالعه در GitHub شکل دیده بشه. این پیش‌نمایش‌ها مربوط به نسخه داده همراه پروژه‌اند؛ نمودار تعاملی از اجرای همین سلول ساخته می‌شه.
 
 # %% Notebook code cell 36
 interactive_folder=ROOT/'reports/interactive'
 fig=px.line(yearly,x='year',y=['count','strong_count'],title='Annual recorded earthquakes')
 fig.write_html(interactive_folder/'yearly.html',include_plotlyjs=True)
 if get_ipython() is not None:
+    display(Markdown('**پیش‌نمایش ثابت برای مطالعه؛ نمودار تعاملی زیر آن است.**'))
+    display(Image(filename=str(interactive_folder/'previews/yearly.png')))
     fig.show()
 geo=map_sample.head(15000).copy()
 fig=interactive_map(geo, 'Recorded earthquakes: fixed sample; longitude / latitude')
 fig.write_html(interactive_folder/'world_map.html',include_plotlyjs=True)
 if get_ipython() is not None:
+    display(Markdown('**پیش‌نمایش ثابت برای مطالعه؛ نمودار تعاملی زیر آن است.**'))
+    display(Image(filename=str(interactive_folder/'previews/world_map.png')))
     fig.show()
 small=plot_sample.dropna(subset=['depth']).head(3000).copy()
 small['below_reference_km']=-small['depth']
@@ -547,6 +553,8 @@ fig=px.scatter_3d(small,x='longitude',y='latitude',z='below_reference_km',color=
     title='Location and negative depth: fixed sample',opacity=.5)
 fig.write_html(interactive_folder/'depth_3d.html',include_plotlyjs=True)
 if get_ipython() is not None:
+    display(Markdown('**پیش‌نمایش ثابت برای مطالعه؛ نمودار تعاملی زیر آن است.**'))
+    display(Image(filename=str(interactive_folder/'previews/depth_3d.png')))
     fig.show()
 print('Browser copies saved in reports/interactive')
 
@@ -741,7 +749,11 @@ questions=[
 answers=pd.DataFrame(questions,columns=['id','question','answer','table','figure'])
 save_table(answers,'question_answers')
 for row in answers.itertuples():
-    print(row.id,row.question,'\n',row.answer,'\n')
+    if get_ipython() is not None:
+        display(Markdown(f'### {row.id} — {row.question}\n\n{row.answer}'))
+        display(Image(filename=str(ROOT/'reports/figures'/row.figure)))
+    else:
+        print(row.id,row.question,'\n',row.answer,'\n')
 
 # ## ۱۱. جدول نهایی و ذخیره خروجی
 # این جدول مشخص می‌کنه هر ستون چه نوعی دارد، قبل و بعد چند مقدار خالی داشته و چه تغییری کرده. تاریخ، شناسه و دسته‌ها را مثل متغیر پیوسته وارد همه نمودارها نکردم. ستون‌های غیرعددی هم نمودار شمارش و جدول فراوانی دارند.
@@ -784,3 +796,85 @@ print('Analysis finished. Raw data was not modified.')
 # 
 # اجرای اپ: `streamlit run app.py` — اجرای API: `uvicorn api:app --host 127.0.0.1 --port 8000`.
 # راهنمای دقیق ویندوز، Colab، دیتابیس و تست‌ها در README است.
+
+
+# ## ۱۳. همه جدول‌ها در همین نوت‌بوک
+# اینجا هر ۳۰ جدول پروژه رو یک‌جا می‌بینم؛ از کیفیت داده و پاک‌سازی تا آمار، آزمون‌ها و جواب سؤال‌ها. ستون‌های جدول‌ها و متن نتیجه‌ها مخفی نمی‌شن.
+#
+# جدول‌های حداکثر ۱۰۰۰ ردیفی کامل نمایش داده می‌شن. سه جدول بزرگ‌تر یعنی مکان‌های نزدیک، نمونه مقیاس‌بندی و نمونه آزمون‌ها، فعلاً ۲۰ ردیف اول رو نشان می‌دن. تعداد کل کنارشان نوشته شده و همه ردیف‌ها در `all_tables` موجودند. در بخش بعد می‌شه هر بازه‌ای از این جدول‌ها رو داخل خود ژوپیتر دید؛ نمونه اولیه به معنی حذف بقیه داده نیست.
+
+# %% Notebook code cell 51
+table_titles = {
+    'checklist_coverage': 'پوشش چک‌لیست',
+    'cleaning_log': 'مراحل پاک‌سازی',
+    'contingency_country_strong': 'جدول توافقی کشور و رخداد بزرگ',
+    'correlation': 'ضریب همبستگی',
+    'countries': 'آمار کشورها در کل داده',
+    'country_comparison': 'آمار کشورها در بازه مقایسه',
+    'country_mapping': 'نگاشت برچسب‌های مکانی به کشور',
+    'covariance': 'کوواریانس',
+    'data_dictionary': 'معنی و نوع ستون‌ها',
+    'depth_groups': 'آمار گروه‌های عمق',
+    'descriptive_statistics': 'آمار توصیفی',
+    'event_types_before_filter': 'نوع رخدادها پیش از فیلتر زلزله',
+    'final_information': 'اطلاعات نهایی ستون‌ها',
+    'largest_events': 'بزرگ‌ترین رخدادها',
+    'magnitude_sensitivity': 'بررسی حساسیت بزرگی',
+    'monthly': 'نرخ ثبت ماهانه',
+    'nearby_places': 'مکان‌های نام‌برده‌شده نزدیک رخداد',
+    'outlier_review': 'بررسی داده‌های پرت',
+    'paired_years': 'سال‌های مشترک آزمون زوجی',
+    'quality_before': 'کیفیت اولیه داده',
+    'question_answers': 'هر ۱۲ سؤال و پاسخ کامل',
+    'scaling_example': 'نمونه مقیاس‌بندی',
+    'sql_country_summary': 'خلاصه کشورها از جدول جزئیات SQL',
+    'statistical_sample': 'نمونه‌های آزمون‌های آماری',
+    'statistical_tests': 'نتیجه کامل آزمون‌ها و فرضیه‌ها',
+    'strong_event_share': 'سهم رخدادهای بزرگ',
+    'test_coverage': 'پوشش آزمون‌های استاد',
+    'unresolved_extreme_magnitudes': 'بزرگی‌های بسیار منفی نیازمند بررسی',
+    'unresolved_regions': 'منطقه‌های با کشور نامشخص',
+    'yearly': 'آمار سالانه',
+}
+all_tables = {}
+for path in sorted((ROOT/'reports/tables').glob('*.csv')):
+    all_tables[path.stem] = pd.read_csv(path)
+
+table_catalog = pd.DataFrame([
+    {'table_name': name, 'title': table_titles.get(name, name),
+     'rows': len(table), 'columns': len(table.columns)}
+    for name, table in all_tables.items()
+])
+display(table_catalog)
+
+for name, table in all_tables.items():
+    display(Markdown(f"### {table_titles.get(name, name)} (`{name}`)"))
+    if len(table) <= 1000:
+        visible = table
+        print(f'نمایش کامل: {len(table):,} ردیف')
+    else:
+        visible = table.head(20)
+        print(f'نمایش ۲۰ ردیف اول از {len(table):,} ردیف؛ بقیه در بخش صفحه‌بندی قابل دیدن هستند.')
+    with pd.option_context('display.max_rows', None, 'display.max_columns', None,
+                          'display.max_colwidth', None):
+        display(visible)
+
+
+# ## ۱۴. دیدن بقیه ردیف‌های جدول داخل ژوپیتر
+# نام جدول رو از ستون `table_name` در فهرست بالا بردار و در سلول پایین بگذار. `start_row` شماره شروع از صفر است و `rows_per_page` تعداد ردیف‌های نمایشی. مثلاً برای صفحه بعد، `start_row` رو از ۰ به ۲۰ تغییر بده و فقط همین سلول رو اجرا کن.
+#
+# همه ستون‌ها و متن کامل ردیف‌های انتخاب‌شده نمایش داده می‌شن. این کار فقط نمایش رو عوض می‌کنه و داده یا نتیجه تحلیل رو تغییر نمی‌ده. صفحه‌بندی هنگام اجرای ژوپیتر کار می‌کنه؛ صفحه GitHub فقط خروجی ذخیره‌شده رو نشان می‌ده.
+
+# %% Notebook code cell 53
+table_name = 'nearby_places'
+start_row = 0
+rows_per_page = 20
+
+assert table_name in all_tables, 'نام جدول را از فهرست بالا انتخاب کن.'
+assert start_row >= 0 and rows_per_page > 0, 'شروع باید صفر یا مثبت و تعداد ردیف باید مثبت باشد.'
+selected_table = all_tables[table_name]
+page = selected_table.iloc[start_row:start_row + rows_per_page]
+print(f'{table_name}: {len(selected_table):,} ردیف در کل؛ نمایش {len(page)} ردیف از شماره {start_row}')
+with pd.option_context('display.max_rows', None, 'display.max_columns', None,
+                      'display.max_colwidth', None):
+    display(page)

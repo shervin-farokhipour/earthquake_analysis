@@ -1,6 +1,7 @@
 """بررسی سازگاری خروجی واقعی، مستقل از تست API با داده کوچک."""
 from pathlib import Path
 import json
+import re
 import sqlite3
 import pandas as pd
 import nbformat
@@ -60,6 +61,29 @@ inline_figures = [output.data['application/vnd.plotly.v1+json']
                   if 'application/vnd.plotly.v1+json' in output.get('data', {})]
 check('Three interactive charts saved inside the notebook',
       len(inline_figures) == 3 and all(figure.get('data') and figure.get('layout') for figure in inline_figures))
+table_cell = next(cell for cell in code_cells if 'all_tables = {}' in cell.source)
+table_views = [output.data['text/html'] for output in table_cell.outputs
+               if 'text/html' in output.get('data', {})]
+table_files = sorted(tables.glob('*.csv'))
+check('All 30 tables displayed inside the notebook', len(table_files) == 30
+      and len(table_views) == 31 and all(path.stem in table_views[0] for path in table_files))
+shown_rows = [len(re.findall(r'<tr\b', re.search(r'<tbody>(.*?)</tbody>', html, re.S).group(1)))
+              for html in table_views[1:]]
+expected_rows = [len(pd.read_csv(path)) for path in table_files]
+check('Summary tables are complete; large table previews are explicit',
+      shown_rows == [count if count <= 1000 else 20 for count in expected_rows])
+answer_cell = next(cell for cell in code_cells if 'answers=pd.DataFrame(questions' in cell.source)
+answer_text = '\n'.join(output.data.get('text/markdown', '') for output in answer_cell.outputs
+                        if output.output_type == 'display_data')
+check('All 12 answers have an embedded figure',
+      sum('image/png' in output.get('data', {}) for output in answer_cell.outputs) == 12
+      and all(answer in answer_text for answer in answers['answer']))
+plotly_cell = next(cell for cell in code_cells if "interactive_folder=ROOT/'reports/interactive'" in cell.source)
+check('Three static previews accompany the interactive charts',
+      sum('image/png' in output.get('data', {}) for output in plotly_cell.outputs) == 3)
+check('All 31 analytical figures are embedded in the notebook',
+      sum('image/png' in output.get('data', {}) for cell in code_cells
+          if cell is not answer_cell and cell is not plotly_cell for output in cell.outputs) == 31)
 metadata = pq.ParquetFile(ROOT/'data/processed/earthquakes.parquet')
 check('Processed column count matches overview', len(metadata.schema_arrow.names) == overview['clean_columns'])
 check('Original columns match data dictionary', len(pd.read_csv(tables/'data_dictionary.csv')) == overview['raw_columns'])

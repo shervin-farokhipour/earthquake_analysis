@@ -23,14 +23,15 @@ Recording coverage affects counts, so this is not a country hazard ranking. Magn
 
 ## Where to start
 
+**Start with the [main notebook](notebooks/earthquake_analysis.ipynb):** section 10 contains the 12 answers and their figures; section 13 displays all 30 tables; section 14 browses rows of large tables. The 31 analytical figures and three interactive charts are included, with static previews for GitHub.
+
 | File | Purpose |
 |---|---|
-| [Main notebook](notebooks/earthquake_analysis.ipynb) | Complete code, cleaning, analysis, and saved outputs |
+| [Main notebook](notebooks/earthquake_analysis.ipynb) | All tables, 12 illustrated answers, charts, and complete analysis |
 | [Statistical tests](notebooks/statistical_tests.ipynb) | Step-by-step statistical analysis |
 | [Database and SQL](notebooks/database_queries.ipynb) | SELECT, JOIN, and GROUP BY in Jupyter |
 | [Colab setup](notebooks/colab_start.ipynb) | Setup using the downloaded repository |
-| [Full English report](docs/analysis.en.md) | Every stage, all 24 code sections, charts, and selected tables |
-| [HTML report](reports/report.html) | Open the downloaded file in a browser; Python is not needed to read it |
+| [Full English report](docs/analysis.en.md) | Every stage, all 26 code sections, charts, and selected tables |
 | [Question-and-answer table](reports/tables/question_answers.csv) | All 12 questions, numerical answers, and evidence paths |
 
 Documentation is bilingual. Original notebook comments, generated text, and some CSV text fields remain in Persian. The full English report translates the explanations and selected tables; its code stays identical to the notebook.
@@ -193,25 +194,22 @@ Expand the gallery below. Explanations and code for each chart are in the [full 
 
 ## Interactive charts
 
-All three charts are interactive inside [section 8.8 of the main notebook](notebooks/earthquake_analysis.ipynb). Open it in Jupyter and run the cells in order to zoom, inspect points, and rotate the 3D view. GitHub displays static previews here. The links below are optional standalone HTML copies for offline browser viewing.
+All three charts are interactive inside [section 8.8 of the main notebook](notebooks/earthquake_analysis.ipynb). Open it in Jupyter and run the cells in order to zoom, inspect points, and rotate the 3D view. GitHub displays static previews here. Use the notebook and the previews below to view the results; opening an HTML file is not required.
 
 ### Yearly trend
 
 ![Yearly trend](reports/interactive/previews/yearly.png)
 
-[Standalone browser copy (HTML)](reports/interactive/yearly.html)
 
 ### World map
 
 ![World map](reports/interactive/previews/world_map.png)
 
-[Standalone browser copy (HTML)](reports/interactive/world_map.html)
 
 ### 3D location and depth
 
 ![3D location and depth](reports/interactive/previews/depth_3d.png)
 
-[Standalone browser copy (HTML)](reports/interactive/depth_3d.html)
 
 ## Data source
 

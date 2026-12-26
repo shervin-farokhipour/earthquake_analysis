@@ -339,7 +339,7 @@ import seaborn as sns
 import plotly.express as px
 from scipy import stats
 from sklearn.preprocessing import StandardScaler, MinMaxScaler
-from IPython.display import display
+from IPython.display import display, Markdown, Image
 from IPython import get_ipython
 if get_ipython() is not None:
     get_ipython().run_line_magic('matplotlib', 'inline')
@@ -1069,7 +1069,7 @@ save_plot('23_status_flags')
 
 ##### 8.8. Interactive Plotly charts
 
-All three charts appear directly below this notebook cell. You can zoom, inspect point details, and rotate the 3D chart. `show` displays the chart in the notebook; `write_html` saves a separate browser copy. A fixed sample keeps the map manageable. The 3D view shows position and depth; inverted depth is not a geological model. The map uses local coastlines. Open the notebook in Jupyter and run its cells in order to interact with the charts. GitHub previews are not a live Jupyter session. The standalone HTML copies remain usable offline without Python.
+All three charts appear directly below this notebook cell. You can zoom, inspect point details, and rotate the 3D chart. `show` displays the chart in the notebook; `write_html` saves a separate browser copy. A fixed sample keeps the map manageable. The 3D view shows position and depth; inverted depth is not a geological model. The map uses local coastlines. Open the notebook in Jupyter and run its cells in order to interact with the charts. GitHub previews are not a live Jupyter session. The standalone HTML copies remain usable offline without Python. Static previews are embedded as well so the three charts remain visible when reading on GitHub. These previews represent the bundled dataset; the interactive plots use the current cell execution.
 
 <details>
 <summary>Code for this step — cell 36</summary>
@@ -1079,11 +1079,15 @@ interactive_folder=ROOT/'reports/interactive'
 fig=px.line(yearly,x='year',y=['count','strong_count'],title='Annual recorded earthquakes')
 fig.write_html(interactive_folder/'yearly.html',include_plotlyjs=True)
 if get_ipython() is not None:
+    display(Markdown('**پیش‌نمایش ثابت برای مطالعه؛ نمودار تعاملی زیر آن است.**'))
+    display(Image(filename=str(interactive_folder/'previews/yearly.png')))
     fig.show()
 geo=map_sample.head(15000).copy()
 fig=interactive_map(geo, 'Recorded earthquakes: fixed sample; longitude / latitude')
 fig.write_html(interactive_folder/'world_map.html',include_plotlyjs=True)
 if get_ipython() is not None:
+    display(Markdown('**پیش‌نمایش ثابت برای مطالعه؛ نمودار تعاملی زیر آن است.**'))
+    display(Image(filename=str(interactive_folder/'previews/world_map.png')))
     fig.show()
 small=plot_sample.dropna(subset=['depth']).head(3000).copy()
 small['below_reference_km']=-small['depth']
@@ -1091,6 +1095,8 @@ fig=px.scatter_3d(small,x='longitude',y='latitude',z='below_reference_km',color=
     title='Location and negative depth: fixed sample',opacity=.5)
 fig.write_html(interactive_folder/'depth_3d.html',include_plotlyjs=True)
 if get_ipython() is not None:
+    display(Markdown('**پیش‌نمایش ثابت برای مطالعه؛ نمودار تعاملی زیر آن است.**'))
+    display(Image(filename=str(interactive_folder/'previews/depth_3d.png')))
     fig.show()
 print('Browser copies saved in reports/interactive')
 ```
@@ -1395,7 +1401,11 @@ questions=[
 answers=pd.DataFrame(questions,columns=['id','question','answer','table','figure'])
 save_table(answers,'question_answers')
 for row in answers.itertuples():
-    print(row.id,row.question,'\n',row.answer,'\n')
+    if get_ipython() is not None:
+        display(Markdown(f'### {row.id} — {row.question}\n\n{row.answer}'))
+        display(Image(filename=str(ROOT/'reports/figures'/row.figure)))
+    else:
+        print(row.id,row.question,'\n',row.answer,'\n')
 ```
 
 </details>
@@ -1481,25 +1491,22 @@ Run the app with `streamlit run app.py` and the API with `uvicorn api:app --host
 <a id="interactive-previews"></a>
 ### Interactive charts and previews
 
-All three charts are interactive inside [section 8.8 of the main notebook](../notebooks/earthquake_analysis.ipynb). Open it in Jupyter and run the cells in order to zoom, inspect points, and rotate the 3D view. GitHub displays static previews here. The links below are optional standalone HTML copies for offline browser viewing.
+All three charts are interactive inside [section 8.8 of the main notebook](../notebooks/earthquake_analysis.ipynb). Open it in Jupyter and run the cells in order to zoom, inspect points, and rotate the 3D view. GitHub displays static previews here. Use the notebook and the previews below to view the results; opening an HTML file is not required.
 
 #### Interactive yearly trend
 
 ![Interactive yearly trend](../reports/interactive/previews/yearly.png)
 
-[Standalone browser copy (HTML)](../reports/interactive/yearly.html)
 
 #### Interactive world map
 
 ![Interactive world map](../reports/interactive/previews/world_map.png)
 
-[Standalone browser copy (HTML)](../reports/interactive/world_map.html)
 
 #### Location and depth in three dimensions
 
 ![Location and depth in three dimensions](../reports/interactive/previews/depth_3d.png)
 
-[Standalone browser copy (HTML)](../reports/interactive/depth_3d.html)
 
 <a id="output-tables"></a>
 ### Output tables
@@ -1535,3 +1542,97 @@ The tables are saved with UTF-8 encoding and can be inspected independently of t
 - [unresolved_extreme_magnitudes](../reports/tables/unresolved_extreme_magnitudes.csv)
 - [unresolved_regions](../reports/tables/unresolved_regions.csv)
 - [yearly](../reports/tables/yearly.csv)
+
+
+## 13. Every table inside the notebook
+All 30 project tables are displayed here, including quality, cleaning, descriptive statistics, tests, and complete answers. Tables with at most 1,000 rows are displayed in full with every column and untruncated text.
+
+The three larger tables (nearby places, the scaling sample, and the statistical sample) initially show 20 rows with the total count stated. Every row remains in `all_tables`; the next cell lets you inspect any range inside Jupyter. Previewing rows does not discard observations.
+
+<details>
+<summary>Code — cell 51</summary>
+
+```python
+table_titles = {
+    'checklist_coverage': 'پوشش چک‌لیست',
+    'cleaning_log': 'مراحل پاک‌سازی',
+    'contingency_country_strong': 'جدول توافقی کشور و رخداد بزرگ',
+    'correlation': 'ضریب همبستگی',
+    'countries': 'آمار کشورها در کل داده',
+    'country_comparison': 'آمار کشورها در بازه مقایسه',
+    'country_mapping': 'نگاشت برچسب‌های مکانی به کشور',
+    'covariance': 'کوواریانس',
+    'data_dictionary': 'معنی و نوع ستون‌ها',
+    'depth_groups': 'آمار گروه‌های عمق',
+    'descriptive_statistics': 'آمار توصیفی',
+    'event_types_before_filter': 'نوع رخدادها پیش از فیلتر زلزله',
+    'final_information': 'اطلاعات نهایی ستون‌ها',
+    'largest_events': 'بزرگ‌ترین رخدادها',
+    'magnitude_sensitivity': 'بررسی حساسیت بزرگی',
+    'monthly': 'نرخ ثبت ماهانه',
+    'nearby_places': 'مکان‌های نام‌برده‌شده نزدیک رخداد',
+    'outlier_review': 'بررسی داده‌های پرت',
+    'paired_years': 'سال‌های مشترک آزمون زوجی',
+    'quality_before': 'کیفیت اولیه داده',
+    'question_answers': 'هر ۱۲ سؤال و پاسخ کامل',
+    'scaling_example': 'نمونه مقیاس‌بندی',
+    'sql_country_summary': 'خلاصه کشورها از جدول جزئیات SQL',
+    'statistical_sample': 'نمونه‌های آزمون‌های آماری',
+    'statistical_tests': 'نتیجه کامل آزمون‌ها و فرضیه‌ها',
+    'strong_event_share': 'سهم رخدادهای بزرگ',
+    'test_coverage': 'پوشش آزمون‌های استاد',
+    'unresolved_extreme_magnitudes': 'بزرگی‌های بسیار منفی نیازمند بررسی',
+    'unresolved_regions': 'منطقه‌های با کشور نامشخص',
+    'yearly': 'آمار سالانه',
+}
+all_tables = {}
+for path in sorted((ROOT/'reports/tables').glob('*.csv')):
+    all_tables[path.stem] = pd.read_csv(path)
+
+table_catalog = pd.DataFrame([
+    {'table_name': name, 'title': table_titles.get(name, name),
+     'rows': len(table), 'columns': len(table.columns)}
+    for name, table in all_tables.items()
+])
+display(table_catalog)
+
+for name, table in all_tables.items():
+    display(Markdown(f"### {table_titles.get(name, name)} (`{name}`)"))
+    if len(table) <= 1000:
+        visible = table
+        print(f'نمایش کامل: {len(table):,} ردیف')
+    else:
+        visible = table.head(20)
+        print(f'نمایش ۲۰ ردیف اول از {len(table):,} ردیف؛ بقیه در بخش صفحه‌بندی قابل دیدن هستند.')
+    with pd.option_context('display.max_rows', None, 'display.max_columns', None,
+                          'display.max_colwidth', None):
+        display(visible)
+```
+
+</details>
+
+
+## 14. Browse more rows inside Jupyter
+Choose a name from the catalogue's `table_name` column. Set `start_row` (zero-based) and `rows_per_page`, then run this cell. For the next 20-row page, change the start from 0 to 20.
+
+All columns and full text are shown for the selected rows. Pagination changes only the display, not the data or analysis. It works in a running Jupyter session; GitHub shows the saved output.
+
+<details>
+<summary>Code — cell 53</summary>
+
+```python
+table_name = 'nearby_places'
+start_row = 0
+rows_per_page = 20
+
+assert table_name in all_tables, 'نام جدول را از فهرست بالا انتخاب کن.'
+assert start_row >= 0 and rows_per_page > 0, 'شروع باید صفر یا مثبت و تعداد ردیف باید مثبت باشد.'
+selected_table = all_tables[table_name]
+page = selected_table.iloc[start_row:start_row + rows_per_page]
+print(f'{table_name}: {len(selected_table):,} ردیف در کل؛ نمایش {len(page)} ردیف از شماره {start_row}')
+with pd.option_context('display.max_rows', None, 'display.max_columns', None,
+                      'display.max_colwidth', None):
+    display(page)
+```
+
+</details>
